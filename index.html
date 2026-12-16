@@ -129,350 +129,414 @@
         <div class="h-2.5 w-full bg-gradient-to-r from-red-800 via-amber-500 to-red-800"></div>
 
         <!-- ========================================================= -->
-        <!-- MÀN HÌNH 1: THỂ LỆ CHƠI (WELCOME / RULES SCREEN)          -->
+        <!-- MÀN HÌNH 1: THỂ LỆ TRÒ CHƠI & NHẬP TÊN NGƯỜI CHƠI         -->
         <!-- ========================================================= -->
-        <section id="screen-rules" class="p-6 sm:p-10 text-center fade-in">
-            <!-- Huy hiệu trang trí -->
-            <div class="mx-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-red-700 to-red-900 border-4 border-amber-400 shadow-lg flex items-center justify-center mb-6 relative">
-                <svg class="w-11 h-11 sm:w-12 sm:h-12 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                </svg>
-                <span class="absolute -bottom-2 bg-amber-400 text-red-950 text-xs font-extrabold px-3 py-0.5 rounded-full shadow">QUIZ GAME</span>
+        <section id="screen-rules" class="p-6 sm:p-10 fade-in">
+            <div class="text-center mb-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold tracking-wider uppercase mb-3 border border-amber-300">
+                    Hành Trình Khám Phá Di Sản & Ẩm Thực
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-red-900 leading-tight mb-2">
+                    Thử Tài Kiến Thức Việt Nam
+                </h1>
+                <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto">
+                    Chinh phục 8 câu hỏi ngẫu nhiên về lịch sử, văn hóa và ẩm thực để mở khóa Vòng Quay May Mắn!
+                </p>
             </div>
 
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-red-900 mb-3 tracking-tight">
-                Trò Chơi Trắc Nghiệm Văn Hóa, Lịch Sử & Ẩm Thực Việt Nam
-            </h1>
-            <p class="text-amber-800/90 text-sm sm:text-base max-w-xl mx-auto mb-8">
-                Thử thách kiến thức của bạn qua 8 câu hỏi ngẫu nhiên đặc sắc về lịch sử hào hùng, danh lam thắng cảnh và tinh hoa ẩm thực ba miền.
-            </p>
-
-            <!-- Khung Thể lệ chơi nổi bật -->
-            <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-5 sm:p-7 mb-8 text-left shadow-inner relative overflow-hidden">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-red-700 text-white flex items-center justify-center shrink-0 shadow">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                    </div>
-                    <h2 class="text-lg sm:text-xl font-bold text-red-900 uppercase tracking-wide">Thể Lệ Trò Chơi</h2>
-                </div>
-
-                <!-- Nội dung thể lệ chính theo yêu cầu -->
-                <p class="text-base sm:text-lg font-semibold text-stone-800 bg-white p-4 rounded-xl border border-amber-200 shadow-sm leading-relaxed mb-4">
-                    "Câu hỏi gồm 4 đáp án, bạn phải chọn đáp án đúng và khi đoán trúng 6 câu hỏi bạn sẽ được quay vòng quay may mắn."
-                </p>
-
-                <ul class="space-y-2.5 text-sm sm:text-base text-stone-700">
+            <!-- Khung thể lệ chi tiết -->
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 sm:p-6 mb-6">
+                <h2 class="text-base sm:text-lg font-extrabold text-red-900 flex items-center gap-2 mb-3">
+                    <span>📜</span>
+                    <span>THỂ LỆ TRÒ CHƠI</span>
+                </h2>
+                <ul class="space-y-2.5 text-stone-700 text-sm sm:text-base">
                     <li class="flex items-start gap-2.5">
-                        <span class="text-red-700 font-bold mt-0.5">✦</span>
-                        <span>Mỗi lượt chơi gồm <strong>8 câu hỏi</strong> trắc nghiệm (A, B, C, D) được chọn ngẫu nhiên từ kho kiến thức.</span>
+                        <span class="w-5 h-5 rounded-full bg-red-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <span>Mỗi lượt chơi gồm <strong>8 câu hỏi trắc nghiệm</strong> (rút ngẫu nhiên từ kho 15 câu hỏi), mỗi câu có 4 đáp án A, B, C, D.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
-                        <span class="text-red-700 font-bold mt-0.5">✦</span>
-                        <span>Thời gian suy nghĩ cho mỗi câu hỏi là <strong>30 giây</strong>. Trả lời đúng càng nhanh, điểm số trên <strong>Bảng Xếp Hạng</strong> càng cao!</span>
+                        <span class="w-5 h-5 rounded-full bg-red-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <span>Bạn có <strong>30 giây</strong> cho mỗi câu hỏi. Trả lời đúng càng nhanh, điểm thưởng tốc độ càng cao để đua top <strong>Bảng Xếp Hạng</strong>.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
-                        <span class="text-red-700 font-bold mt-0.5">✦</span>
-                        <span>Trả lời đúng từ <strong>6/8 câu trở lên</strong> để mở khóa <strong>Vòng Quay May Mắn</strong> nhận ưu đãi quà tặng hấp dẫn.</span>
+                        <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <span>Khi đoán trúng từ <strong>6/8 câu hỏi trở lên</strong>, bạn sẽ mở khóa lượt quay <strong>Vòng Quay May Mắn</strong> với 10 phần quà ưu đãi hấp dẫn!</span>
                     </li>
                 </ul>
             </div>
 
-            <!-- Ô điền tên người chơi trước khi bắt đầu -->
-            <div class="max-w-md mx-auto mb-6 text-left">
-                <label for="playerNameInput" class="block text-sm font-bold text-red-900 mb-2">
-                    👤 Nhập tên của bạn để lưu vào Bảng Xếp Hạng:
+            <!-- Ô nhập tên người chơi -->
+            <div class="bg-white border-2 border-amber-300/90 rounded-2xl p-5 mb-6 shadow-sm">
+                <label for="playerNameInput" class="block text-sm sm:text-base font-extrabold text-red-900 mb-2">
+                    👤 Nhập tên của bạn để bắt đầu & ghi danh Bảng Xếp Hạng:
                 </label>
-                <div class="relative">
-                    <input type="text" id="playerNameInput" maxlength="25" placeholder="Ví dụ: Nguyễn Văn A..." 
-                        onkeydown="if(event.key === 'Enter') startQuiz()"
-                        oninput="clearNameError()"
-                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-300 bg-white text-stone-900 font-semibold text-base focus:outline-none focus:border-red-600 focus:ring-4 focus:ring-red-500/15 transition shadow-sm" />
-                </div>
-                <p id="nameErrorMsg" class="hidden text-red-600 text-xs sm:text-sm font-semibold mt-1.5 flex items-center gap-1">
-                    <span>⚠️ Vui lòng nhập tên của bạn trước khi bắt đầu chơi!</span>
+                <input
+                    type="text"
+                    id="playerNameInput"
+                    maxlength="30"
+                    oninput="clearNameError()"
+                    onkeydown="if(event.key==='Enter') startQuiz()"
+                    placeholder="Ví dụ: Nguyễn Văn A..."
+                    class="w-full px-4 py-3.5 rounded-xl border-2 border-stone-300 focus:border-red-600 focus:outline-none text-stone-900 font-semibold text-base sm:text-lg transition"
+                />
+                <p id="nameErrorMsg" class="hidden text-red-600 text-xs sm:text-sm font-bold mt-2">
+                    ⚠️ Vui lòng nhập tên của bạn trước khi bắt đầu chơi!
                 </p>
             </div>
 
-            <!-- Nút Bắt đầu chơi & Xem Bảng xếp hạng -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-red-900/25 transform transition hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3 cursor-pointer">
-                    <span>BẮT ĐẦU CHƠI</span>
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                    </svg>
+            <!-- Các nút hành động -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="startQuiz()" class="w-full sm:w-auto flex-1 px-8 py-4 rounded-2xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-800 hover:to-red-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-red-900/20 transform transition hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🚀 BẮT ĐẦU CHƠI NGAY</span>
                 </button>
-
-                <button onclick="openLeaderboard()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-bold text-base sm:text-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <button onclick="openLeaderboard()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-base border border-amber-300 transition flex items-center justify-center gap-2 cursor-pointer">
                     <span>🏆 Bảng Xếp Hạng</span>
                 </button>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- MÀN HÌNH 2: CÂU HỎI TRẮC NGHIỆM (QUIZ SCREEN)             -->
+        <!-- MÀN HÌNH 2: CÂU HỎI TRẮC NGHIỆM & ĐỒNG HỒ 30S             -->
         <!-- ========================================================= -->
-        <section id="screen-quiz" class="hidden p-5 sm:p-8 md:p-10">
-            <!-- Thanh thông tin người chơi, tiến độ, đồng hồ 30s & điểm số -->
-            <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+        <section id="screen-quiz" class="hidden p-5 sm:p-8">
+            <!-- Thanh thông tin trên cùng -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
-                    <span id="questionCounterBadge" class="px-3 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-xs sm:text-sm border border-red-200">
+                    <span id="questionCounterBadge" class="px-3 py-1 rounded-xl bg-red-700 text-white font-extrabold text-xs sm:text-sm">
                         Câu 1/8
                     </span>
-                    <span id="categoryBadge" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm hidden sm:inline-block">
-                        Lịch sử
+                    <span id="categoryBadge" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm">
+                        Lịch sử Việt Nam
                     </span>
                 </div>
 
-                <!-- Đồng hồ đếm ngược 30 giây -->
-                <div id="timerBadge" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-900 font-extrabold text-sm sm:text-base shadow-xs transition-colors">
-                    <span>⏱️</span>
-                    <span id="timerText">30s</span>
+                <div class="flex items-center gap-2">
+                    <!-- Đồng hồ 30s -->
+                    <div id="timerBadge" class="px-3 py-1 rounded-xl border-2 bg-amber-50 border-amber-400 text-amber-900 font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>⏱️</span>
+                        <span id="timerText">30s</span>
+                    </div>
+                    <!-- Số câu đúng -->
+                    <div class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-xs sm:text-sm">
+                        Đúng: <span id="scoreDisplay">0/8</span>
+                    </div>
+                    <!-- Tổng điểm -->
+                    <div class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-red-800 font-extrabold text-xs sm:text-sm">
+                        <span id="pointsDisplay">0 đ</span>
+                    </div>
                 </div>
-
-                <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
-                    <span class="text-emerald-700 font-semibold text-xs sm:text-sm">Đúng:</span>
-                    <span id="scoreDisplay" class="text-emerald-800 font-extrabold text-sm sm:text-base">0/8</span>
-                    <span class="text-stone-300">|</span>
-                    <span id="pointsDisplay" class="text-red-700 font-extrabold text-xs sm:text-sm">0 đ</span>
-                </div>
             </div>
 
-            <!-- Thanh thời gian đếm ngược trực quan -->
-            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-2 border border-stone-200/80">
-                <div id="timerBar" class="h-full bg-emerald-500 transition-all duration-1000 linear rounded-full" style="width: 100%;"></div>
+            <!-- Thanh tiến độ câu hỏi -->
+            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-1.5">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-red-600 to-amber-500 transition-all duration-300" style="width: 12.5%"></div>
             </div>
 
-            <!-- Thanh Progress Bar tiến độ câu hỏi -->
-            <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden mb-6 border border-stone-200/80">
-                <div id="progressBar" class="h-full bg-gradient-to-r from-red-700 to-amber-500 transition-all duration-500 rounded-full" style="width: 12.5%;"></div>
+            <!-- Thanh đếm ngược thời gian 30s -->
+            <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden mb-6">
+                <div id="timerBar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 100%"></div>
             </div>
 
-            <!-- Nội dung câu hỏi -->
-            <div id="questionContainer" class="fade-in">
-                <h2 id="questionText" class="text-lg sm:text-2xl font-bold text-stone-900 leading-snug mb-6">
-                    <!-- Nội dung câu hỏi sẽ được render bằng JS -->
+            <!-- Nội dung câu hỏi & 4 đáp án -->
+            <div id="questionContainer">
+                <h2 id="questionText" class="text-lg sm:text-2xl font-extrabold text-stone-900 leading-snug mb-6">
+                    Nội dung câu hỏi...
                 </h2>
 
-                <!-- Danh sách 4 đáp án -->
-                <div id="optionsList" class="grid grid-cols-1 gap-3.5 mb-6">
-                    <!-- Các nút đáp án A, B, C, D sẽ được render bằng JS -->
+                <div id="optionsList" class="space-y-3 sm:space-y-3.5 mb-6">
+                    <!-- 4 đáp án A, B, C, D được render động tại đây -->
                 </div>
+            </div>
 
-                <!-- Khung giải thích kiến thức sau khi chọn đáp án -->
-                <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border transition-all">
-                    <div class="flex items-start gap-3">
-                        <div id="explanationIcon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-white">
-                            ✓
-                        </div>
-                        <div>
-                            <h4 id="explanationTitle" class="font-bold text-base mb-1">Chính xác!</h4>
-                            <p id="explanationText" class="text-sm sm:text-base leading-relaxed text-stone-700"></p>
+            <!-- Khung giải thích kiến thức & hình ảnh chứng cứ sau khi chọn -->
+            <div id="explanationBox" class="hidden p-4 sm:p-5 rounded-2xl border-2 mb-6 transition-all">
+                <div class="flex items-start gap-3">
+                    <span id="explanationIcon" class="w-7 h-7 rounded-full text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                    <div class="flex-1 min-w-0">
+                        <h3 id="explanationTitle" class="font-extrabold text-base sm:text-lg mb-1">Chính xác!</h3>
+                        <p id="explanationText" class="text-stone-700 text-sm sm:text-base leading-relaxed mb-3"></p>
+                        <!-- Khung hình ảnh minh chứng cho đáp án đúng -->
+                        <div id="explanationImageBox" class="rounded-xl overflow-hidden border border-stone-200/90 bg-white/95 p-3 flex flex-col items-center">
+                            <div id="explanationMediaWrapper" class="w-full max-w-sm h-44 sm:h-52 rounded-lg overflow-hidden bg-stone-100 flex items-center justify-center relative">
+                                <img id="explanationImg" src="" alt="Hình ảnh minh chứng" class="w-full h-full object-cover transition-opacity duration-300" />
+                            </div>
+                            <p id="explanationImageCaption" class="text-xs font-bold text-stone-600 text-center mt-2.5"></p>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Khu vực nút điều hướng tiếp theo -->
-                <div class="flex justify-end pt-2">
-                    <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-base sm:text-lg shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer">
-                        <span id="nextBtnLabel">Câu tiếp theo</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </button>
-                </div>
+            <!-- Nút chuyển câu tiếp theo -->
+            <div class="flex justify-end">
+                <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span id="nextBtnLabel">Câu tiếp theo</span>
+                    <span>→</span>
+                </button>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- MÀN HÌNH 3: TỔNG KẾT KẾT QUẢ (RESULT SCREEN)              -->
+        <!-- MÀN HÌNH 3: KẾT QUẢ & BẢNG XẾP HẠNG                       -->
         <!-- ========================================================= -->
-        <section id="screen-result" class="hidden p-6 sm:p-10 text-center fade-in">
-            <div id="resultBadgeIcon" class="mx-auto w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg border-4">
-                <!-- Icon cúp hoặc động viên -->
+        <section id="screen-result" class="hidden p-6 sm:p-10 text-center">
+            <div id="resultBadgeIcon" class="mx-auto w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg border-4 text-4xl">
+                🏆
             </div>
 
-            <h2 id="resultHeading" class="text-2xl sm:text-3xl font-extrabold mb-2">
-                <!-- Tiêu đề kết quả -->
+            <h2 id="resultHeading" class="text-2xl sm:text-3xl font-extrabold text-red-900 mb-2">
+                Chúc Mừng!
             </h2>
-
-            <p id="resultSubheading" class="text-stone-600 text-base sm:text-lg max-w-lg mx-auto mb-6">
-                <!-- Lời nhắn kết quả -->
+            <p id="resultSubheading" class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto mb-5">
+                Bạn đã hoàn thành lượt chơi!
             </p>
 
-            <!-- Bảng điểm tổng kết -->
-            <div class="max-w-md mx-auto bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-6">
-                <div class="text-sm font-bold text-red-900 mb-1">
-                    Người chơi: <span id="resultPlayerName" class="underline decoration-amber-500">Bạn</span>
+            <!-- Thống kê điểm số -->
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-4">
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <div class="text-xs text-stone-500 font-semibold">Người chơi</div>
+                    <div id="resultPlayerName" class="font-extrabold text-stone-900 text-sm sm:text-base truncate mt-0.5">-</div>
                 </div>
-                <div class="grid grid-cols-2 gap-3 my-3">
-                    <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs">
-                        <div class="text-xs font-semibold text-stone-500 uppercase">Số câu đúng</div>
-                        <div class="text-3xl font-black text-red-800 mt-1">
-                            <span id="finalScore">0</span><span class="text-lg text-amber-700">/8</span>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs">
-                        <div class="text-xs font-semibold text-stone-500 uppercase">Tổng điểm tốc độ</div>
-                        <div class="text-3xl font-black text-emerald-700 mt-1">
-                            <span id="finalTotalPoints">0</span><span class="text-sm font-bold text-emerald-600"> đ</span>
-                        </div>
-                    </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                    <div class="text-xs text-stone-500 font-semibold">Trả lời đúng</div>
+                    <div class="font-extrabold text-emerald-700 text-base sm:text-lg mt-0.5"><span id="finalScore">0</span>/8 câu</div>
                 </div>
-                <div id="resultRuleStatus" class="text-xs sm:text-sm font-medium mt-1 px-3 py-1.5 rounded-lg inline-block">
-                    <!-- Trạng thái mở khóa vòng quay -->
+                <div class="bg-red-50 border border-red-200 rounded-2xl p-3">
+                    <div class="text-xs text-stone-500 font-semibold">Tổng điểm</div>
+                    <div class="font-extrabold text-red-700 text-base sm:text-lg mt-0.5"><span id="finalTotalPoints">0</span> đ</div>
                 </div>
             </div>
 
-            <!-- Các nút hành động -->
-            <div id="resultActions" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
-                <!-- Sẽ render nút Quay Vòng Quay May Mắn (nếu >= 6/8) hoặc Chơi Lại -->
+            <div class="mb-6">
+                <span id="resultRuleStatus" class="text-xs sm:text-sm font-bold px-4 py-1.5 rounded-xl inline-block"></span>
             </div>
 
-            <!-- Bảng Xếp Hạng thu gọn ngay tại màn hình kết quả -->
-            <div class="max-w-xl mx-auto text-left bg-white border-2 border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+            <!-- Nút mở Vòng quay may mắn hoặc Chơi lại -->
+            <div id="resultActions" class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8"></div>
+
+            <!-- Bảng xếp hạng trực tiếp -->
+            <div class="text-left bg-amber-50/50 border border-amber-200 rounded-2xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-base sm:text-lg font-extrabold text-red-900 flex items-center gap-2">
-                        <span>🏆 Bảng Xếp Hạng Điểm Cao</span>
+                    <h3 class="font-extrabold text-red-900 text-base sm:text-lg flex items-center gap-2">
+                        <span>🏆</span>
+                        <span>BẢNG XẾP HẠNG NGƯỜI CHƠI</span>
                     </h3>
-                    <span class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">Top 10</span>
+                    <span class="text-xs text-stone-500 font-medium">Top 10 điểm cao nhất</span>
                 </div>
-                <div id="resultLeaderboardContainer" class="overflow-x-auto">
-                    <!-- Render bảng xếp hạng -->
-                </div>
+                <div id="resultLeaderboardContainer" class="overflow-x-auto"></div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- MÀN HÌNH 4: VÒNG QUAY MAY MẮN (LUCKY WHEEL SCREEN)        -->
+        <!-- MÀN HÌNH 4: VÒNG QUAY MAY MẮN 10 ƯU ĐÃI                   -->
         <!-- ========================================================= -->
-        <section id="screen-wheel" class="hidden p-5 sm:p-8 md:p-10 text-center fade-in">
-            <div id="wheelCongratsBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm mb-3">
-                <span>🎉 CHÚC MỪNG BẠN ĐÃ ĐẠT MỐC NHẬN THƯỞNG!</span>
+        <section id="screen-wheel" class="hidden p-5 sm:p-8 text-center">
+            <div id="wheelCongratsBadge" class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-red-800 border border-amber-300 font-extrabold text-xs sm:text-sm mb-3">
+                🎉 CHÚC MỪNG BẠN ĐÃ MỞ KHÓA VÒNG QUAY MAY MẮN!
             </div>
 
             <h2 class="text-2xl sm:text-3xl font-extrabold text-red-900 mb-2">
                 Vòng Quay May Mắn
             </h2>
             <p class="text-stone-600 text-sm sm:text-base mb-6">
-                Bạn đã xuất sắc hoàn thành thử thách kiến thức. Hãy nhấn <strong>QUAY NGAY</strong> để nhận ưu đãi đặc biệt!
+                Nhấn nút <strong>QUAY NGAY</strong> ở tâm vòng quay để nhận ưu đãi ngẫu nhiên của bạn!
             </p>
 
-            <!-- Khu vực Vòng Quay Canvas -->
-            <div class="relative mx-auto w-full max-w-[330px] sm:max-w-[410px] aspect-square flex items-center justify-center my-4">
-                <!-- Kim chỉ ở đỉnh (12 giờ) -->
+            <!-- Khung vòng quay & kim chỉ -->
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 mx-auto mb-7 flex items-center justify-center">
+                <!-- Kim chỉ màu đỏ vàng ở đỉnh 12 giờ -->
                 <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
-                    <svg width="42" height="48" viewBox="0 0 42 48" fill="none">
-                        <path d="M21 48L3 14C3 6.26801 11.0589 0 21 0C30.9411 0 39 6.26801 39 14L21 48Z" fill="#DC2626" stroke="#FDE047" stroke-width="3"/>
-                        <circle cx="21" cy="14" r="5" fill="#FEF08A"/>
+                    <svg class="w-9 h-11" viewBox="0 0 36 44" fill="none">
+                        <path d="M18 44L3 14C1.2 10.4 3.8 6 7.8 6H28.2C32.2 6 34.8 10.4 33 14L18 44Z" fill="#DC2626" stroke="#FEF08A" stroke-width="3"/>
+                        <circle cx="18" cy="14" r="4" fill="#FEF08A"/>
                     </svg>
                 </div>
 
-                <!-- Canvas vẽ vòng quay -->
-                <div class="w-full h-full rounded-full wheel-outer-ring overflow-hidden relative bg-amber-100">
+                <!-- Canvas vòng quay -->
+                <div class="w-full h-full rounded-full wheel-outer-ring overflow-hidden bg-amber-100 relative">
                     <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
                 </div>
 
-                <!-- Nút QUAY NGAY ở tâm vòng quay -->
-                <button id="spinBtn" onclick="spinWheel()" class="absolute z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-600 border-4 border-white text-red-950 font-black text-sm sm:text-base shadow-xl flex flex-col items-center justify-center leading-tight cursor-pointer transition transform hover:scale-105 active:scale-95 pulse-glow">
+                <!-- Nút QUAY NGAY ở tâm -->
+                <button id="spinBtn" onclick="spinWheel()" class="absolute z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-red-700 to-red-900 border-4 border-amber-300 text-amber-200 font-extrabold text-xs sm:text-sm leading-tight shadow-xl flex flex-col items-center justify-center cursor-pointer pulse-glow hover:scale-105 active:scale-95 transition">
                     <span>QUAY</span>
                     <span>NGAY</span>
                 </button>
             </div>
 
-            <!-- Nút phụ bên dưới -->
-            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button id="spinBtnBottom" onclick="spinWheel()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-red-700 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-base sm:text-lg shadow-lg transition cursor-pointer">
-                    🎯 QUAY VÒNG QUAY MAY MẮN
+            <!-- Nút quay phụ bên dưới -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-7">
+                <button id="spinBtnBottom" onclick="spinWheel()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-red-700 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-base shadow-lg transition cursor-pointer">
+                    🎡 Bắt Đầu Quay Thưởng
+                </button>
+                <button onclick="resetGame()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition cursor-pointer">
+                    Về Trang Chủ
                 </button>
             </div>
 
-            <!-- Bảng chú thích đầy đủ 10 phần thưởng trên vòng quay -->
-            <div class="mt-8 text-left bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5">
-                <h3 class="text-xs sm:text-sm font-extrabold text-red-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <span>🎁 Danh sách 10 ưu đãi trên vòng quay:</span>
+            <!-- Bảng chú thích 10 phần quà -->
+            <div class="text-left bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5">
+                <h3 class="font-extrabold text-red-900 text-sm sm:text-base mb-3 flex items-center gap-2">
+                    <span>🎁</span>
+                    <span>DANH SÁCH 10 ƯU ĐÃI TRÊN VÒNG QUAY</span>
                 </h3>
-                <div id="prizeLegendList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-700">
-                    <!-- Danh sách chi tiết 10 phần thưởng được render tự động bằng JS -->
-                </div>
+                <div id="prizeLegendList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-700"></div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- MÀN HÌNH 5: BẢNG XẾP HẠNG ĐẦY ĐỦ (LEADERBOARD SCREEN)     -->
+        <!-- MÀN HÌNH 5: XEM TOÀN BỘ BẢNG XẾP HẠNG                     -->
         <!-- ========================================================= -->
-        <section id="screen-leaderboard" class="hidden p-6 sm:p-10 text-center fade-in">
-            <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-red-700 text-white flex items-center justify-center text-3xl shadow-md mb-4">
-                🏆
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-red-900 mb-2">
-                Bảng Xếp Hạng Tinh Hoa Việt Nam
-            </h2>
-            <p class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto mb-6">
-                Vinh danh những người chơi có số câu trả lời đúng cao nhất và tốc độ phản xạ nhanh nhất!
-            </p>
-
-            <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-6 mb-6 text-left overflow-x-auto">
-                <div id="fullLeaderboardContainer">
-                    <!-- Bảng xếp hạng đầy đủ render bằng JS -->
+        <section id="screen-leaderboard" class="hidden p-6 sm:p-10">
+            <div class="flex items-center justify-between gap-3 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-red-900 flex items-center gap-2">
+                        <span>🏆</span>
+                        <span>Bảng Xếp Hạng</span>
+                    </h2>
+                    <p class="text-stone-600 text-xs sm:text-sm mt-1">
+                        Vinh danh những người chơi thực sự tham gia có điểm số cao nhất
+                    </p>
                 </div>
+                <button onclick="showScreen('screen-rules')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm transition cursor-pointer shrink-0">
+                    ← Quay lại
+                </button>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onclick="resetGame()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow-md transition cursor-pointer">
-                    ← Quay Lại Màn Hình Chính
+            <div id="fullLeaderboardContainer" class="bg-amber-50/40 border border-amber-200 rounded-2xl p-3 sm:p-4 overflow-x-auto mb-6"></div>
+
+            <div class="text-center">
+                <button onclick="showScreen('screen-rules')" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-base shadow-md transition cursor-pointer">
+                    🚀 Tham Gia Thử Sức Ngay
                 </button>
             </div>
         </section>
-
     </main>
 
-    <!-- Footer nhỏ gọn -->
-    <footer class="mt-6 text-center text-xs sm:text-sm text-amber-900/70">
-        Khám phá vẻ đẹp Văn hóa, Lịch sử & Ẩm thực Việt Nam
-    </footer>
-
     <!-- ========================================================= -->
-    <!-- POPUP THÔNG BÁO PHẦN THƯỞNG TRÚNG GIẢI (MODAL)            -->
+    <!-- MODAL CHÚC MỪNG TRÚNG THƯỞNG VÒNG QUAY                    -->
     <!-- ========================================================= -->
-    <div id="prizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center border-4 border-amber-400 shadow-2xl relative fade-in">
-            <!-- Biểu tượng hộp quà -->
-            <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-red-600 text-white flex items-center justify-center text-4xl shadow-lg mb-4 animate-bounce">
+    <div id="prizeModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center border-4 border-amber-400 shadow-2xl fade-in">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-red-600 text-white text-4xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                 🎁
             </div>
-
-            <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-800 font-bold text-xs uppercase tracking-wider mb-2">
-                Chúc mừng bạn đã trúng ưu đãi
+            <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-800 font-extrabold text-xs uppercase tracking-wider mb-2">
+                Chúc Mừng Trúng Thưởng!
             </span>
-
-            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mb-2">
-                Phần Quà Của Bạn!
+            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mb-3">
+                Phần Quà Của Bạn Là:
             </h3>
-
-            <p class="text-stone-600 text-xs sm:text-sm mb-3">Hãy chụp màn hình hoặc sao chép ưu đãi dưới đây để sử dụng:</p>
-
-            <div class="bg-gradient-to-r from-amber-50 via-yellow-100 to-amber-50 border-2 border-amber-400 rounded-2xl p-4 mb-5 shadow-inner">
-                <p id="prizeResultText" class="text-lg sm:text-xl font-black text-red-700 leading-snug">
-                    <!-- Tên phần thưởng đầy đủ -->
-                </p>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-5">
+                <p id="prizeResultText" class="text-red-800 font-extrabold text-base sm:text-lg leading-snug"></p>
             </div>
 
-            <div id="modalActions" class="flex flex-col gap-2.5 justify-center">
-                <button id="copyPrizeBtn" onclick="copyWinningPrize()" class="w-full py-3 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-red-950 font-extrabold text-sm sm:text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <div class="flex flex-col gap-2.5">
+                <button id="copyPrizeBtn" onclick="copyWinningPrize()" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
                     <span>📋 Sao chép nội dung ưu đãi</span>
                 </button>
-                <button onclick="resetGame()" class="w-full py-3.5 px-6 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer">
-                    🔄 Chơi lại từ đầu
+                <button onclick="resetGame()" class="w-full py-3 px-5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-sm transition cursor-pointer">
+                    Hoàn Tất & Về Trang Chủ
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- JAVASCRIPT LOGIC & LƯU TRỮ BẢNG XẾP HẠNG TRỰC TUYẾN       -->
     <!-- ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Khởi tạo kết nối cơ sở dữ liệu trực tuyến để lưu Bảng Xếp Hạng vĩnh viễn
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'tinh-hoa-viet-nam-quiz';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let lastSavedDocId = null;
+
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                const initAuth = async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (err) {
+                        console.warn("Auth fallback:", err);
+                    }
+                };
+
+                initAuth();
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user && db) {
+                        const lbRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+                        onSnapshot(lbRef, (snapshot) => {
+                            const remoteEntries = [];
+                            snapshot.forEach((docSnap) => {
+                                const data = docSnap.data();
+                                remoteEntries.push({
+                                    id: docSnap.id,
+                                    name: data.name || "Người chơi",
+                                    correct: Number(data.correct) || 0,
+                                    total: Number(data.total) || 8,
+                                    points: Number(data.points) || 0,
+                                    timeStr: data.timeStr || "",
+                                    createdAt: Number(data.createdAt) || 0,
+                                    isCurrentTurn: docSnap.id === lastSavedDocId
+                                });
+                            });
+
+                            // Sắp xếp điểm cao nhất lên đầu, bằng điểm thì ưu tiên số câu đúng và thời gian sớm hơn
+                            remoteEntries.sort((a, b) => {
+                                if (b.points !== a.points) return b.points - a.points;
+                                if (b.correct !== a.correct) return b.correct - a.correct;
+                                return a.createdAt - b.createdAt;
+                            });
+
+                            window.syncLeaderboardFromCloud(remoteEntries);
+                        }, (error) => {
+                            console.warn("Lỗi đồng bộ bảng xếp hạng:", error);
+                        });
+                    }
+                });
+            }
+        } catch (e) {
+            console.warn("Cloud leaderboard offline mode:", e);
+        }
+
+        // Hàm lưu kết quả người chơi thực lên cơ sở dữ liệu
+        window.saveScoreToCloud = async function(entry) {
+            if (!db || !currentUser) return;
+            try {
+                const lbRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+                const docRef = await addDoc(lbRef, {
+                    name: entry.name,
+                    correct: entry.correct,
+                    total: entry.total,
+                    points: entry.points,
+                    timeStr: entry.timeStr,
+                    createdAt: Date.now(),
+                    uid: currentUser.uid
+                });
+                lastSavedDocId = docRef.id;
+            } catch (err) {
+                console.warn("Không thể lưu điểm trực tuyến:", err);
+            }
+        };
+    </script>
+
     <script>
         /**
          * 1. DỮ LIỆU 15 CÂU HỎI TRẮC NGHIỆM (ĐÃ RÚT GỌN CÂU DÀI DƯỚI 120 KÝ TỰ)
@@ -489,7 +553,9 @@
                     "Đinh Bộ Lĩnh"
                 ],
                 correctIndex: 2, // C. Ngô Quyền
-                explanation: "Năm 938, Ngô Quyền sử dụng kế cắm cọc gỗ đầu bịt sắt nhọn dưới lòng sông Bạch Đằng, đánh tan quân Nam Hán, chấm dứt hơn 1.000 năm Bắc thuộc và mở ra kỷ nguyên độc lập tự chủ lâu dài."
+                explanation: "Năm 938, Ngô Quyền sử dụng kế cắm cọc gỗ đầu bịt sắt nhọn dưới lòng sông Bạch Đằng, đánh tan quân Nam Hán, chấm dứt hơn 1.000 năm Bắc thuộc và mở ra kỷ nguyên độc lập tự chủ lâu dài.",
+                caption: "Minh chứng: Tranh dân gian Đông Hồ 'Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng'",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Ng%C3%B4_Quy%E1%BB%81n_%C4%91%E1%BA%A1i_ph%C3%A1_qu%C3%A2n_Nam_H%C3%A1n_tr%C3%AAn_s%C3%B4ng_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng.jpg?width=640"
             },
             {
                 number: 2,
@@ -502,7 +568,9 @@
                     "Bánh ít"
                 ],
                 correctIndex: 0, // A. Bánh chưng
-                explanation: "Theo truyền thuyết thời Hùng Vương thứ 6, hoàng tử Lang Liêu đã làm bánh chưng hình vuông (tượng trưng cho Đất) và bánh giầy hình tròn (tượng trưng cho Trời) để dâng lên vua cha."
+                explanation: "Theo truyền thuyết thời Hùng Vương thứ 6, hoàng tử Lang Liêu đã làm bánh chưng hình vuông (tượng trưng cho Đất) và bánh giầy hình tròn (tượng trưng cho Trời) để dâng lên vua cha.",
+                caption: "Minh chứng: Bánh chưng vuông truyền thống gói lá dong xanh tượng trưng cho Đất",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Banh_chung_vuong.jpg?width=640"
             },
             {
                 number: 3,
@@ -515,7 +583,9 @@
                     "Mắc khén, hạt dổi và gừng"
                 ],
                 correctIndex: 1, // B. Quế, hồi và thảo quả
-                explanation: "Quế chi, đại hồi (hoa hồi) và thảo quả cùng gừng, hành khô nướng cháy cạnh là linh hồn tạo nên hương thơm nồng nàn, thanh tao đặc trưng của nồi nước dùng phở truyền thống."
+                explanation: "Quế chi, đại hồi (hoa hồi) và thảo quả cùng gừng, hành khô nướng cháy cạnh là linh hồn tạo nên hương thơm nồng nàn, thanh tao đặc trưng của nồi nước dùng phở truyền thống.",
+                caption: "Minh chứng: Hoa hồi (đại hồi) và thanh quế – gia vị cốt lõi tạo hương thơm nước dùng phở",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Anise_and_cinnamon.jpg?width=640"
             },
             {
                 number: 4,
@@ -528,7 +598,9 @@
                     "Quảng Ngãi"
                 ],
                 correctIndex: 0, // A. Quảng Nam (và Đà Nẵng)
-                explanation: "Mì Quảng là món ăn biểu tượng của vùng đất Quảng Nam và Đà Nẵng, nổi bật với sợi mì gạo dày dặn, nước dùng (nước nhưn) đậm đà sâm sấp ăn kèm bánh tráng mè và rau sống."
+                explanation: "Mì Quảng là món ăn biểu tượng của vùng đất Quảng Nam và Đà Nẵng, nổi bật với sợi mì gạo dày dặn, nước dùng (nước nhưn) đậm đà sâm sấp ăn kèm bánh tráng mè và rau sống.",
+                caption: "Minh chứng: Tô mì Quảng đặc sản Quảng Nam – Đà Nẵng ăn kèm bánh tráng mè và rau sống",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%AC_Qu%E1%BA%A3ng,_Da_Nang,_Vietnam.jpg?width=640"
             },
             {
                 number: 5,
@@ -541,7 +613,9 @@
                     "Hà Tĩnh"
                 ],
                 correctIndex: 2, // C. Thanh Hóa
-                explanation: "Thành nhà Hồ (thuộc huyện Vĩnh Lộc, tỉnh Thanh Hóa) được Hồ Quý Ly cho xây dựng năm 1397 bằng những khối đá xanh khổng lồ ghép khít nhau mà không cần chất kết dính, được UNESCO công nhận là Di sản Văn hóa Thế giới năm 2011."
+                explanation: "Thành nhà Hồ (thuộc huyện Vĩnh Lộc, tỉnh Thanh Hóa) được Hồ Quý Ly cho xây dựng năm 1397 bằng những khối đá xanh khổng lồ ghép khít nhau mà không cần chất kết dính, được UNESCO công nhận là Di sản Văn hóa Thế giới năm 2011.",
+                caption: "Minh chứng: Cổng thành đá nguyên khối tại Di sản Thế giới Thành nhà Hồ (Vĩnh Lộc, Thanh Hóa)",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/C%E1%BB%95ng_B%E1%BA%AFc_th%C3%A0nh_nh%C3%A0_H%E1%BB%93_.jpg?width=640"
             },
             {
                 number: 6,
@@ -554,7 +628,9 @@
                     "Ngày 11/1/2007"
                 ],
                 correctIndex: 2, // C. Ngày 28/7/1995
-                explanation: "Ngày 28/7/1995, tại Hội nghị Bộ trưởng Ngoại giao ASEAN lần thứ 28 ở Brunei, Việt Nam chính thức gia nhập và trở thành thành viên thứ 7 của ASEAN."
+                explanation: "Ngày 28/7/1995, tại Hội nghị Bộ trưởng Ngoại giao ASEAN lần thứ 28 ở Brunei, Việt Nam chính thức gia nhập và trở thành thành viên thứ 7 của ASEAN.",
+                caption: "Minh chứng: Quốc kỳ Việt Nam tung bay cùng cờ các quốc gia thành viên ASEAN",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/ASEAN_Nations_Flags_in_Jakarta_3.jpg?width=640"
             },
             {
                 number: 7,
@@ -567,7 +643,9 @@
                     "Nem rán (Nem ran), Cháo lòng (Chao long) và Bánh cuốn (Banh cuon)"
                 ],
                 correctIndex: 0, // A. Phở, Bánh mì và Cơm tấm
-                explanation: "Sau 'Pho' (2007) và 'Banh mi' (2011), từ 'Com tam' (Cơm tấm) cũng đã được Từ điển tiếng Anh Oxford (OED) ghi nhận nguyên bản tiếng Việt, khẳng định sức lan tỏa mạnh mẽ của ẩm thực Việt toàn cầu."
+                explanation: "Sau 'Pho' (2007) và 'Banh mi' (2011), từ 'Com tam' (Cơm tấm) cũng đã được Từ điển tiếng Anh Oxford (OED) ghi nhận nguyên bản tiếng Việt, khẳng định sức lan tỏa mạnh mẽ của ẩm thực Việt toàn cầu.",
+                caption: "Minh chứng: Cơm tấm sườn bì chả – món ăn Việt góp mặt trong Từ điển Oxford cùng Phở và Bánh mì",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/C%C6%A1m_t%E1%BA%A5m_s%C6%B0%E1%BB%9Dn_c%C3%A2y.JPG?width=640"
             },
             {
                 number: 8,
@@ -580,7 +658,9 @@
                     "Bánh gio"
                 ],
                 correctIndex: 0, // A. Bánh ít
-                explanation: "Bánh ít (như bánh ít lá gai Bình Định hay bánh ít nhân tôm thịt miền Trung) có hình chóp nhọn đặc trưng, vỏ nếp dẻo thơm bao bọc nhân đậu xanh hoặc tôm thịt đậm đà."
+                explanation: "Bánh ít (như bánh ít lá gai Bình Định hay bánh ít nhân tôm thịt miền Trung) có hình chóp nhọn đặc trưng, vỏ nếp dẻo thơm bao bọc nhân đậu xanh hoặc tôm thịt đậm đà.",
+                caption: "Minh chứng: Đĩa bánh ít nhân tôm thịt truyền thống đặc sản ẩm thực miền Trung",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/%C4%90%C4%A9a_b%C3%A1nh_%C3%ADt_tr%E1%BA%A7n.jpg?width=640"
             },
             {
                 number: 9,
@@ -593,7 +673,9 @@
                     "Nước vối"
                 ],
                 correctIndex: 1, // B. Nước sâm (nước mát)
-                explanation: "Nước sâm (hay nước mát) là thức uống giải nhiệt quen thuộc trên đường phố Nam Bộ, được nấu từ các thảo mộc thiên nhiên như mía lau, rễ tranh, bông cúc, la hán quả, sâm rong biển hoặc atisô đỏ."
+                explanation: "Nước sâm (hay nước mát) là thức uống giải nhiệt quen thuộc trên đường phố Nam Bộ, được nấu từ các thảo mộc thiên nhiên như mía lau, rễ tranh, bông cúc, la hán quả, sâm rong biển hoặc atisô đỏ.",
+                caption: "Minh chứng: Nước sâm thảo mộc giải nhiệt bình dân quen thuộc của người Nam Bộ",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Chai_n%C6%B0%E1%BB%9Bc_s%C3%A2m_b%E1%BB%91_l%C6%B0%E1%BB%A3ng_ki%E1%BB%83u_Vi%E1%BB%87t_Nam_%E1%BB%9F_B%C3%ACnh_T%C3%A2n.jpg?width=640"
             },
             {
                 number: 10,
@@ -606,7 +688,9 @@
                     "Riềng nếp và mẻ"
                 ],
                 correctIndex: 0, // A. Mắc khén và hạt dổi
-                explanation: "Mắc khén (được ví như 'tiêu rừng' Tây Bắc) kết hợp cùng hạt dổi nướng thơm tạo nên cặp gia vị huyền thoại không thể thiếu trong món chẩm chéo, thịt trâu gác bếp và cá nướng pa pỉnh tộp."
+                explanation: "Mắc khén (được ví như 'tiêu rừng' Tây Bắc) kết hợp cùng hạt dổi nướng thơm tạo nên cặp gia vị huyền thoại không thể thiếu trong món chẩm chéo, thịt trâu gác bếp và cá nướng pa pỉnh tộp.",
+                caption: "Minh chứng: Thịt trâu gác bếp Tây Bắc tẩm ướp gia vị mắc khén và hạt dổi thơm nồng",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Th%E1%BB%8Bt_tr%C3%A2u_g%C3%A1c_b%E1%BA%BFp_Lam_S%C6%A1n_Food.jpg?width=640"
             },
             {
                 number: 11,
@@ -619,7 +703,9 @@
                     "Kẹo lạc"
                 ],
                 correctIndex: 1, // B. Ô mai
-                explanation: "Ô mai (xí muội) là thức quà tinh hoa của ẩm thực Hà thành, kết hợp hài hòa đủ vị chua, cay, mặn, ngọt từ mơ, sấu, mận, gừng, cam thảo."
+                explanation: "Ô mai (xí muội) là thức quà tinh hoa của ẩm thực Hà thành, kết hợp hài hòa đủ vị chua, cay, mặn, ngọt từ mơ, sấu, mận, gừng, cam thảo.",
+                caption: "Minh chứng: Quả mơ (Prunus mume) – nguyên liệu chính làm nên đặc sản ô mai Hà Nội",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Prunus_mume_fruits.jpg?width=640"
             },
             {
                 number: 12,
@@ -632,7 +718,9 @@
                     "Bánh tiêu"
                 ],
                 correctIndex: 0, // A. Bánh mì
-                explanation: "Bánh mì Việt Nam với lớp vỏ giòn rụm hòa quyện cùng pate béo ngậy, thịt nguội, đồ chua, rau thơm và nước sốt đậm đà nhiều lần được vinh danh trong top món ăn đường phố ngon nhất thế giới."
+                explanation: "Bánh mì Việt Nam với lớp vỏ giòn rụm hòa quyện cùng pate béo ngậy, thịt nguội, đồ chua, rau thơm và nước sốt đậm đà nhiều lần được vinh danh trong top món ăn đường phố ngon nhất thế giới.",
+                caption: "Minh chứng: Ổ bánh mì Việt Nam nhân thịt, đồ chua và rau thơm nổi tiếng toàn cầu",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_B%C3%A1nh_m%C3%AC_(Banh_Mi)_Sandwich.jpg?width=640"
             },
             {
                 number: 13,
@@ -645,7 +733,9 @@
                     "Sơn Tinh"
                 ],
                 correctIndex: 1, // B. Lang Liêu
-                explanation: "Hoàng tử Lang Liêu (con trai thứ 18 của Hùng Vương thứ 6) được thần báo mộng dùng hạt gạo nếp quý giá làm thành bánh chưng và bánh giầy, sau đó được truyền ngôi vua."
+                explanation: "Hoàng tử Lang Liêu (con trai thứ 18 của Hùng Vương thứ 6) được thần báo mộng dùng hạt gạo nếp quý giá làm thành bánh chưng và bánh giầy, sau đó được truyền ngôi vua.",
+                caption: "Minh chứng: Khu di tích Đền Hùng (Phú Thọ) – nơi gắn liền với sự tích Lang Liêu dâng bánh",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/C%E1%BB%95ng_%C4%91%E1%BB%81n_H%C3%B9ng_(Ph%C3%BA_Th%E1%BB%8D).jpg?width=640"
             },
             {
                 number: 14,
@@ -658,7 +748,9 @@
                     "Vú sữa"
                 ],
                 correctIndex: 2, // C. Sầu riêng
-                explanation: "Sầu riêng được mệnh danh là 'Vua của các loại trái cây' nhờ hương vị béo ngậy, thơm nồng đặc trưng, nổi tiếng bậc nhất ở vùng Cái Mơn (Bến Tre) và Cai Lậy (Tiền Giang)."
+                explanation: "Sầu riêng được mệnh danh là 'Vua của các loại trái cây' nhờ hương vị béo ngậy, thơm nồng đặc trưng, nổi tiếng bậc nhất ở vùng Cái Mơn (Bến Tre) và Cai Lậy (Tiền Giang).",
+                caption: "Minh chứng: Trái sầu riêng Việt Nam – 'Vua của các loại trái cây' vùng Tây Nam Bộ",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Durian_in_Vietnam_(49372869308).jpg?width=640"
             },
             {
                 number: 15,
@@ -671,7 +763,9 @@
                     "Gỏi cuốn tôm thịt"
                 ],
                 correctIndex: 0, // A. Bánh tráng cuốn thịt heo
-                explanation: "Bánh tráng cuốn thịt heo hai đầu da là món đặc sản trứ danh của Đà Nẵng, gây thương nhớ bởi lát thịt heo luộc mềm ngọt có mỡ da ở hai đầu, cuốn cùng bánh tráng, mì lá, rau sống và chấm mắm nêm."
+                explanation: "Bánh tráng cuốn thịt heo hai đầu da là món đặc sản trứ danh của Đà Nẵng, gây thương nhớ bởi lát thịt heo luộc mềm ngọt có mỡ da ở hai đầu, cuốn cùng bánh tráng, mì lá, rau sống và chấm mắm nêm.",
+                caption: "Minh chứng: Mẹt bánh tráng cuốn thịt heo, rau sống và chén mắm nêm đặc sản Đà Nẵng",
+                imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg?width=640"
             }
         ];
 
@@ -760,13 +854,21 @@
         let questionTimerInterval = null;
         let timeLeft = QUESTION_TIME_LIMIT;
 
-        // Dữ liệu Bảng Xếp Hạng (chỉ lưu thành tích của người chơi thực sự tham gia)
-        let leaderboardData = [];
-
-        // Trạng thái Vòng quay may mắn
+        // Trạng thái vòng quay may mắn
         let wheelAngle = 0;
         let isSpinning = false;
         let currentWinningPrize = "";
+
+        // Dữ liệu Bảng Xếp Hạng (đồng bộ trực tuyến từ những người chơi thực sự tham gia)
+        let leaderboardData = [];
+
+        window.syncLeaderboardFromCloud = function(entries) {
+            leaderboardData = entries;
+            const resultLb = document.getElementById('resultLeaderboardContainer');
+            if (resultLb) resultLb.innerHTML = renderLeaderboardHTML(10);
+            const fullLb = document.getElementById('fullLeaderboardContainer');
+            if (fullLb) fullLb.innerHTML = renderLeaderboardHTML(20);
+        };
 
         // Hàm xáo trộn mảng chuẩn xác bằng thuật toán Fisher-Yates
         function shuffleArray(array) {
@@ -1005,6 +1107,9 @@
             expTitle.textContent = 'Hết thời gian 30 giây!';
             expText.textContent = q.explanation;
 
+            // Hiển thị hình ảnh minh chứng cho đáp án đúng
+            setEvidenceImage(q);
+
             const nextBtn = document.getElementById('nextQuestionBtn');
             const nextBtnLabel = document.getElementById('nextBtnLabel');
             nextBtnLabel.textContent = (currentQuestionIdx < total - 1) ? 'Câu tiếp theo' : 'Xem kết quả';
@@ -1145,11 +1250,27 @@
 
             expText.textContent = q.explanation;
 
+            // Hiển thị hình ảnh minh chứng cho đáp án đúng sau khi người chơi trả lời
+            setEvidenceImage(q);
+
             // Hiển thị nút Tiếp theo hoặc Xem kết quả
             const nextBtn = document.getElementById('nextQuestionBtn');
             const nextBtnLabel = document.getElementById('nextBtnLabel');
             nextBtnLabel.textContent = (currentQuestionIdx < total - 1) ? 'Câu tiếp theo' : 'Xem kết quả';
             nextBtn.classList.remove('hidden');
+        }
+
+        function setEvidenceImage(q) {
+            const imgEl = document.getElementById('explanationImg');
+            const capEl = document.getElementById('explanationImageCaption');
+            if (capEl) capEl.textContent = q.caption || '';
+            if (imgEl) {
+                imgEl.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/640x360/FEF3C7/991B1B?text=${encodeURIComponent(q.category)}`;
+                };
+                imgEl.src = q.imageUrl || '';
+            }
         }
 
         function nextQuestion() {
@@ -1167,19 +1288,23 @@
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mo = String(now.getMonth() + 1).padStart(2, '0');
 
             // Bỏ đánh dấu lượt cũ để làm nổi bật lượt mới nhất
             leaderboardData.forEach(item => item.isCurrentTurn = false);
 
-            leaderboardData.push({
+            const newEntry = {
                 name: playerName || "Người chơi",
                 correct: score,
                 total: activeQuestions.length,
                 points: totalPoints,
-                timeStr: `${hh}:${mm}`,
+                timeStr: `${hh}:${mm} - ${dd}/${mo}`,
                 isUser: true,
                 isCurrentTurn: true
-            });
+            };
+
+            leaderboardData.push(newEntry);
 
             // Sắp xếp ưu tiên điểm tổng cao hơn -> số câu đúng nhiều hơn
             leaderboardData.sort((a, b) => {
@@ -1187,9 +1312,9 @@
                 return b.correct - a.correct;
             });
 
-            // Giữ tối đa 15 người trên bảng xếp hạng
-            if (leaderboardData.length > 15) {
-                leaderboardData = leaderboardData.slice(0, 15);
+            // Lưu vĩnh viễn lên hệ thống trực tuyến để người chơi sau mở lên vẫn thấy
+            if (typeof window.saveScoreToCloud === 'function') {
+                window.saveScoreToCloud(newEntry);
             }
         }
 
