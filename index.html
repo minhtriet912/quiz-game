@@ -170,47 +170,82 @@
                     </li>
                     <li class="flex items-start gap-2.5">
                         <span class="text-red-700 font-bold mt-0.5">✦</span>
-                        <span>Trả lời đúng từ <strong>6/8 câu trở lên</strong> để mở khóa <strong>Vòng Quay May Mắn</strong> nhận ưu đãi quà tặng hấp dẫn.</span>
+                        <span>Thời gian suy nghĩ cho mỗi câu hỏi là <strong>30 giây</strong>. Trả lời đúng càng nhanh, điểm số trên <strong>Bảng Xếp Hạng</strong> càng cao!</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <span class="text-red-700 font-bold mt-0.5">✦</span>
-                        <span>Nếu chưa đạt mốc 6 câu đúng, bạn có thể thử sức lại với bộ câu hỏi ngẫu nhiên mới bất cứ lúc nào!</span>
+                        <span>Trả lời đúng từ <strong>6/8 câu trở lên</strong> để mở khóa <strong>Vòng Quay May Mắn</strong> nhận ưu đãi quà tặng hấp dẫn.</span>
                     </li>
                 </ul>
             </div>
 
-            <!-- Nút Bắt đầu chơi -->
-            <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-red-900/25 transform transition hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3 mx-auto cursor-pointer">
-                <span>BẮT ĐẦU CHƠI</span>
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                </svg>
-            </button>
+            <!-- Ô điền tên người chơi trước khi bắt đầu -->
+            <div class="max-w-md mx-auto mb-6 text-left">
+                <label for="playerNameInput" class="block text-sm font-bold text-red-900 mb-2">
+                    👤 Nhập tên của bạn để lưu vào Bảng Xếp Hạng:
+                </label>
+                <div class="relative">
+                    <input type="text" id="playerNameInput" maxlength="25" placeholder="Ví dụ: Minh Triết, Lan Anh..." 
+                        onkeydown="if(event.key === 'Enter') startQuiz()"
+                        oninput="clearNameError()"
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-300 bg-white text-stone-900 font-semibold text-base focus:outline-none focus:border-red-600 focus:ring-4 focus:ring-red-500/15 transition shadow-sm" />
+                </div>
+                <p id="nameErrorMsg" class="hidden text-red-600 text-xs sm:text-sm font-semibold mt-1.5 flex items-center gap-1">
+                    <span>⚠️ Vui lòng nhập tên của bạn trước khi bắt đầu chơi!</span>
+                </p>
+            </div>
+
+            <!-- Nút Bắt đầu chơi & Xem Bảng xếp hạng -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-red-900/25 transform transition hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3 cursor-pointer">
+                    <span>BẮT ĐẦU CHƠI</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+
+                <button onclick="openLeaderboard()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-bold text-base sm:text-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🏆 Bảng Xếp Hạng</span>
+                </button>
+            </div>
         </section>
 
         <!-- ========================================================= -->
         <!-- MÀN HÌNH 2: CÂU HỎI TRẮC NGHIỆM (QUIZ SCREEN)             -->
         <!-- ========================================================= -->
         <section id="screen-quiz" class="hidden p-5 sm:p-8 md:p-10">
-            <!-- Thanh thông tin tiến độ & Điểm số -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="flex items-center gap-2.5">
-                    <span id="questionCounterBadge" class="px-3.5 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-sm sm:text-base border border-red-200">
+            <!-- Thanh thông tin người chơi, tiến độ, đồng hồ 30s & điểm số -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+                <div class="flex items-center gap-2">
+                    <span id="questionCounterBadge" class="px-3 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-xs sm:text-sm border border-red-200">
                         Câu 1/8
                     </span>
-                    <span id="categoryBadge" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm">
+                    <span id="categoryBadge" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm hidden sm:inline-block">
                         Lịch sử
                     </span>
                 </div>
 
-                <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-xl">
-                    <span class="text-emerald-700 font-semibold text-sm">Đúng:</span>
-                    <span id="scoreDisplay" class="text-emerald-800 font-extrabold text-base">0/8</span>
+                <!-- Đồng hồ đếm ngược 30 giây -->
+                <div id="timerBadge" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-900 font-extrabold text-sm sm:text-base shadow-xs transition-colors">
+                    <span>⏱️</span>
+                    <span id="timerText">30s</span>
+                </div>
+
+                <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    <span class="text-emerald-700 font-semibold text-xs sm:text-sm">Đúng:</span>
+                    <span id="scoreDisplay" class="text-emerald-800 font-extrabold text-sm sm:text-base">0/8</span>
+                    <span class="text-stone-300">|</span>
+                    <span id="pointsDisplay" class="text-red-700 font-extrabold text-xs sm:text-sm">0 đ</span>
                 </div>
             </div>
 
-            <!-- Thanh Progress Bar -->
-            <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden mb-7 border border-stone-200/80">
+            <!-- Thanh thời gian đếm ngược trực quan -->
+            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-2 border border-stone-200/80">
+                <div id="timerBar" class="h-full bg-emerald-500 transition-all duration-1000 linear rounded-full" style="width: 100%;"></div>
+            </div>
+
+            <!-- Thanh Progress Bar tiến độ câu hỏi -->
+            <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden mb-6 border border-stone-200/80">
                 <div id="progressBar" class="h-full bg-gradient-to-r from-red-700 to-amber-500 transition-all duration-500 rounded-full" style="width: 12.5%;"></div>
             </div>
 
@@ -267,19 +302,45 @@
             </p>
 
             <!-- Bảng điểm tổng kết -->
-            <div class="max-w-sm mx-auto bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-8">
-                <div class="text-sm font-semibold text-amber-800 uppercase tracking-wider mb-1">Thành tích của bạn</div>
-                <div class="text-4xl sm:text-5xl font-black text-red-800 my-2">
-                    <span id="finalScore">0</span><span class="text-2xl text-amber-700">/8</span>
+            <div class="max-w-md mx-auto bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-6">
+                <div class="text-sm font-bold text-red-900 mb-1">
+                    Người chơi: <span id="resultPlayerName" class="underline decoration-amber-500">Bạn</span>
                 </div>
-                <div id="resultRuleStatus" class="text-xs sm:text-sm font-medium mt-2 px-3 py-1.5 rounded-lg inline-block">
+                <div class="grid grid-cols-2 gap-3 my-3">
+                    <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs">
+                        <div class="text-xs font-semibold text-stone-500 uppercase">Số câu đúng</div>
+                        <div class="text-3xl font-black text-red-800 mt-1">
+                            <span id="finalScore">0</span><span class="text-lg text-amber-700">/8</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs">
+                        <div class="text-xs font-semibold text-stone-500 uppercase">Tổng điểm tốc độ</div>
+                        <div class="text-3xl font-black text-emerald-700 mt-1">
+                            <span id="finalTotalPoints">0</span><span class="text-sm font-bold text-emerald-600"> đ</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="resultRuleStatus" class="text-xs sm:text-sm font-medium mt-1 px-3 py-1.5 rounded-lg inline-block">
                     <!-- Trạng thái mở khóa vòng quay -->
                 </div>
             </div>
 
             <!-- Các nút hành động -->
-            <div id="resultActions" class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <!-- Sẽ render nút Quay Vòng Quay May Mắn (nếu 10/10) hoặc Chơi Lại Từ Đầu -->
+            <div id="resultActions" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+                <!-- Sẽ render nút Quay Vòng Quay May Mắn (nếu >= 6/8) hoặc Chơi Lại -->
+            </div>
+
+            <!-- Bảng Xếp Hạng thu gọn ngay tại màn hình kết quả -->
+            <div class="max-w-xl mx-auto text-left bg-white border-2 border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base sm:text-lg font-extrabold text-red-900 flex items-center gap-2">
+                        <span>🏆 Bảng Xếp Hạng Điểm Cao</span>
+                    </h3>
+                    <span class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">Top 10</span>
+                </div>
+                <div id="resultLeaderboardContainer" class="overflow-x-auto">
+                    <!-- Render bảng xếp hạng -->
+                </div>
             </div>
         </section>
 
@@ -335,6 +396,33 @@
                 <div id="prizeLegendList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-700">
                     <!-- Danh sách chi tiết 10 phần thưởng được render tự động bằng JS -->
                 </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÀN HÌNH 5: BẢNG XẾP HẠNG ĐẦY ĐỦ (LEADERBOARD SCREEN)     -->
+        <!-- ========================================================= -->
+        <section id="screen-leaderboard" class="hidden p-6 sm:p-10 text-center fade-in">
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-red-700 text-white flex items-center justify-center text-3xl shadow-md mb-4">
+                🏆
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-red-900 mb-2">
+                Bảng Xếp Hạng Tinh Hoa Việt Nam
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                Vinh danh những người chơi có số câu trả lời đúng cao nhất và tốc độ phản xạ nhanh nhất!
+            </p>
+
+            <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-6 mb-6 text-left overflow-x-auto">
+                <div id="fullLeaderboardContainer">
+                    <!-- Bảng xếp hạng đầy đủ render bằng JS -->
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="resetGame()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow-md transition cursor-pointer">
+                    ← Quay Lại Màn Hình Chính
+                </button>
             </div>
         </section>
 
@@ -592,37 +680,37 @@
          */
         const wheelPrizes = [
             {
-                shortLabel: "Giảm 15k Combo Quà",
+                shortLabel: "Giảm 15k Combo",
                 fullLabel: "Giảm 15k khi mua Combo Quà (còn 60k)",
                 color: "#B91C1C",
                 textColor: "#FEF08A"
             },
             {
-                shortLabel: "Giảm 10k đơn 50k+",
+                shortLabel: "Giảm 10k (đơn 50k)",
                 fullLabel: "Giảm 10k cho đơn từ 50k",
                 color: "#F59E0B",
                 textColor: "#451A03"
             },
             {
-                shortLabel: "Giảm 5k đơn 30k+",
+                shortLabel: "Giảm 5k (đơn 30k)",
                 fullLabel: "Giảm 5k cho đơn từ 30k",
                 color: "#065F46",
                 textColor: "#FEF9C3"
             },
             {
-                shortLabel: "Giảm 20% Quà lưu niệm",
+                shortLabel: "Giảm 20% Lưu niệm",
                 fullLabel: "Giảm 20% khi mua từ 2 món quà lưu niệm",
                 color: "#FBBF24",
                 textColor: "#451A03"
             },
             {
-                shortLabel: "Combo 75k + Ngọc Lộ",
+                shortLabel: "Combo + Ngọc Lộ",
                 fullLabel: "Mua Combo Quà (75k) — Tặng 1 Hoàng Kim Ngọc Lộ",
                 color: "#991B1B",
                 textColor: "#FFFFFF"
             },
             {
-                shortLabel: "1 Quà + 1 Thịt Nướng",
+                shortLabel: "1 Quà + Thịt Nướng",
                 fullLabel: "Mua 1 quà lưu niệm — Tặng 1 xiên Thịt Nướng",
                 color: "#FDE68A",
                 textColor: "#78350F"
@@ -634,7 +722,7 @@
                 textColor: "#FFFFFF"
             },
             {
-                shortLabel: "Bánh Đá/Khoai + Thịt",
+                shortLabel: "Bánh Đá + Thịt Nướng",
                 fullLabel: "Mua Bánh Đá / Khoai Bong Bóng (20k) — Tặng 1 xiên Thịt Nướng",
                 color: "#D97706",
                 textColor: "#FFFFFF"
@@ -646,7 +734,7 @@
                 textColor: "#FDE047"
             },
             {
-                shortLabel: "Mua 3 Tặng 1 Thịt Nướng",
+                shortLabel: "Mua 3 Tặng 1 Thịt",
                 fullLabel: "Mua 3 Tặng 1 Thịt Nướng Rau Cải Mèo",
                 color: "#FCD34D",
                 textColor: "#78350F"
@@ -658,61 +746,71 @@
          */
         const QUESTIONS_PER_GAME = 8; // Lấy ngẫu nhiên 8 câu từ kho 15 câu hỏi
         const REQUIRED_CORRECT_ANSWERS = 6; // Đúng từ 6/8 câu sẽ được quay vòng quay may mắn
+        const QUESTION_TIME_LIMIT = 30; // 30 giây cho mỗi câu hỏi
 
+        let playerName = "";
         let activeQuestions = []; // Danh sách 8 câu hỏi đã được rút ngẫu nhiên và xáo trộn cho lượt chơi hiện tại
         let currentQuestionIdx = 0;
         let score = 0;
+        let totalPoints = 0; // Điểm tính theo độ chính xác + thời gian còn lại
         let hasAnsweredCurrent = false;
         let soundEnabled = true;
 
+        // Bộ đếm thời gian 30s
+        let questionTimerInterval = null;
+        let timeLeft = QUESTION_TIME_LIMIT;
+
+        // Dữ liệu Bảng Xếp Hạng (chỉ lưu thành tích của người chơi thực sự tham gia)
+        let leaderboardData = [];
+
+        // Trạng thái Vòng quay may mắn
+        let wheelAngle = 0;
+        let isSpinning = false;
+        let currentWinningPrize = "";
+
         // Hàm xáo trộn mảng chuẩn xác bằng thuật toán Fisher-Yates
         function shuffleArray(array) {
-            const shuffled = [...array];
-            for (let i = shuffled.length - 1; i > 0; i--) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                [arr[i], arr[j]] = [arr[j], arr[i]];
             }
-            return shuffled;
+            return arr;
         }
 
-        // Rút ngẫu nhiên 8 câu từ kho 15 câu hỏi và đảo ngẫu nhiên vị trí 4 đáp án A, B, C, D
+        // Rút ngẫu nhiên 8 câu hỏi từ kho 15 câu và xáo trộn vị trí 4 đáp án A, B, C, D
         function prepareShuffledQuiz() {
-            const selectedQuestions = shuffleArray(quizQuestions).slice(0, QUESTIONS_PER_GAME);
-            return selectedQuestions.map((q) => {
-                // Gắn cờ đánh dấu đáp án đúng trước khi xáo trộn 4 lựa chọn
-                const taggedOptions = q.options.map((text, idx) => ({
+            const selected = shuffleArray(quizQuestions).slice(0, QUESTIONS_PER_GAME);
+            return selected.map(q => {
+                const indexedOptions = q.options.map((text, idx) => ({
                     text,
                     isCorrect: idx === q.correctIndex
                 }));
-                const shuffledOptions = shuffleArray(taggedOptions);
-                const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
-
+                const shuffledOptions = shuffleArray(indexedOptions);
                 return {
                     ...q,
-                    options: shuffledOptions.map(opt => opt.text),
-                    correctIndex: newCorrectIndex
+                    options: shuffledOptions.map(o => o.text),
+                    correctIndex: shuffledOptions.findIndex(o => o.isCorrect)
                 };
             });
         }
 
-        // Trạng thái Vòng quay
-        let wheelAngle = 0; // radian
-        let isSpinning = false;
-        let currentWinningPrize = "";
+        /**
+         * 4. HỆ THỐNG ÂM THANH TỔNG HỢP (TONE.JS)
+         */
+        let audioInitialized = false;
         let synth = null;
 
-        /**
-         * 4. HỆ THỐNG ÂM THANH (TONE.JS)
-         */
         async function initAudio() {
+            if (audioInitialized || typeof Tone === 'undefined') return;
             try {
-                if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
-                    await Tone.start();
-                }
-                if (!synth && typeof Tone !== 'undefined') {
-                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                    synth.volume.value = -8;
-                }
+                await Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.01, decay: 0.15, sustain: 0.1, release: 0.4 }
+                }).toDestination();
+                synth.volume.value = -8;
+                audioInitialized = true;
             } catch (e) {
                 console.warn("Audio init skipped:", e);
             }
@@ -722,39 +820,30 @@
             soundEnabled = !soundEnabled;
             const icon = document.getElementById('soundIcon');
             const text = document.getElementById('soundText');
-            if (soundEnabled) {
-                icon.textContent = "🔊";
-                text.textContent = "Âm thanh: Bật";
-                playSound('click');
-            } else {
-                icon.textContent = "🔇";
-                text.textContent = "Âm thanh: Tắt";
-            }
+            if (icon) icon.textContent = soundEnabled ? '🔊' : '🔇';
+            if (text) text.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
         }
 
         function playSound(type) {
-            if (!soundEnabled || !synth) return;
+            if (!soundEnabled || !synth || typeof Tone === 'undefined') return;
             try {
                 const now = Tone.now();
                 if (type === 'click') {
                     synth.triggerAttackRelease("C5", "32n", now);
-                } else if (type === 'correct') {
-                    synth.triggerAttackRelease("E5", "16n", now);
-                    synth.triggerAttackRelease("G5", "16n", now + 0.08);
-                    synth.triggerAttackRelease("C6", "8n", now + 0.16);
-                } else if (type === 'wrong') {
-                    synth.triggerAttackRelease("E3", "8n", now);
-                    synth.triggerAttackRelease("Eb3", "4n", now + 0.12);
                 } else if (type === 'tick') {
-                    synth.triggerAttackRelease("A5", "64n", now);
+                    synth.triggerAttackRelease("G5", "64n", now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["Eb4", "Bb3"], "8n", now);
                 } else if (type === 'win') {
-                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
-                    synth.triggerAttackRelease(["D5", "F#5", "A5"], "8n", now + 0.15);
-                    synth.triggerAttackRelease(["E5", "G#5", "B5"], "8n", now + 0.30);
-                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "2n", now + 0.45);
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.3);
                 }
             } catch (e) {
-                // Bỏ qua lỗi âm thanh nếu trình duyệt chặn autoplay
+                // Bỏ qua nếu trình duyệt chặn phát âm thanh tự động
             }
         }
 
@@ -762,7 +851,7 @@
          * 5. ĐIỀU HƯỚNG MÀN HÌNH & LUỒNG CHƠI TRẮC NGHIỆM
          */
         function showScreen(screenId) {
-            const screens = ['screen-rules', 'screen-quiz', 'screen-result', 'screen-wheel'];
+            const screens = ['screen-rules', 'screen-quiz', 'screen-result', 'screen-wheel', 'screen-leaderboard'];
             screens.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
@@ -778,15 +867,148 @@
             });
         }
 
+        function clearNameError() {
+            const input = document.getElementById('playerNameInput');
+            const err = document.getElementById('nameErrorMsg');
+            if (input) input.classList.remove('border-red-500', 'shake');
+            if (err) err.classList.add('hidden');
+        }
+
         async function startQuiz() {
+            const nameInput = document.getElementById('playerNameInput');
+            const enteredName = nameInput ? nameInput.value.trim() : "";
+
+            if (!enteredName) {
+                const err = document.getElementById('nameErrorMsg');
+                if (err) err.classList.remove('hidden');
+                if (nameInput) {
+                    nameInput.classList.add('border-red-500', 'shake');
+                    nameInput.focus();
+                    setTimeout(() => nameInput.classList.remove('shake'), 450);
+                }
+                return;
+            }
+
+            playerName = enteredName;
             await initAudio();
             playSound('click');
             activeQuestions = prepareShuffledQuiz();
             currentQuestionIdx = 0;
             score = 0;
+            totalPoints = 0;
             hasAnsweredCurrent = false;
             showScreen('screen-quiz');
             renderQuestion();
+        }
+
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            timeLeft = QUESTION_TIME_LIMIT;
+            updateTimerUI();
+
+            questionTimerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    playSound('tick');
+                }
+
+                if (timeLeft <= 0) {
+                    stopQuestionTimer();
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function stopQuestionTimer() {
+            if (questionTimerInterval) {
+                clearInterval(questionTimerInterval);
+                questionTimerInterval = null;
+            }
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('timerText');
+            const timerBadge = document.getElementById('timerBadge');
+            const timerBar = document.getElementById('timerBar');
+
+            if (timerText) timerText.textContent = `${Math.max(0, timeLeft)}s`;
+
+            const pct = Math.max(0, (timeLeft / QUESTION_TIME_LIMIT) * 100);
+            if (timerBar) {
+                timerBar.style.width = `${pct}%`;
+                timerBar.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-red-600');
+                if (timeLeft > 15) {
+                    timerBar.classList.add('bg-emerald-500');
+                } else if (timeLeft > 7) {
+                    timerBar.classList.add('bg-amber-500');
+                } else {
+                    timerBar.classList.add('bg-red-600');
+                }
+            }
+
+            if (timerBadge) {
+                timerBadge.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-900', 'bg-red-100', 'border-red-500', 'text-red-700', 'animate-pulse');
+                if (timeLeft <= 7) {
+                    timerBadge.classList.add('bg-red-100', 'border-red-500', 'text-red-700', 'animate-pulse');
+                } else {
+                    timerBadge.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-900');
+                }
+            }
+        }
+
+        function handleTimeOut() {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+            playSound('wrong');
+
+            const q = activeQuestions[currentQuestionIdx];
+            const total = activeQuestions.length;
+
+            // Khóa tất cả đáp án và tô xanh đáp án đúng
+            const optionButtons = document.querySelectorAll('#optionsList .option-btn');
+            optionButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-amber-400', 'hover:bg-amber-50/60', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const letterSpan = btn.querySelector('.option-letter');
+                const statusSpan = btn.querySelector('.option-status');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.remove('border-stone-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    letterSpan.classList.remove('bg-amber-100', 'text-amber-900');
+                    letterSpan.classList.add('bg-emerald-600', 'text-white');
+                    statusSpan.textContent = '✓';
+                    statusSpan.classList.add('text-emerald-600');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Hiển thị thông báo hết giờ
+            const expBox = document.getElementById('explanationBox');
+            const expIcon = document.getElementById('explanationIcon');
+            const expTitle = document.getElementById('explanationTitle');
+            const expText = document.getElementById('explanationText');
+
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200');
+            expIcon.classList.remove('bg-emerald-600', 'bg-red-600');
+            expTitle.classList.remove('text-emerald-800', 'text-red-800');
+
+            expBox.classList.add('bg-red-50/90', 'border-red-300');
+            expIcon.classList.add('bg-red-600');
+            expIcon.textContent = '⏱';
+            expTitle.classList.add('text-red-800');
+            expTitle.textContent = 'Hết thời gian 30 giây!';
+            expText.textContent = q.explanation;
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const nextBtnLabel = document.getElementById('nextBtnLabel');
+            nextBtnLabel.textContent = (currentQuestionIdx < total - 1) ? 'Câu tiếp theo' : 'Xem kết quả';
+            nextBtn.classList.remove('hidden');
         }
 
         function renderQuestion() {
@@ -798,6 +1020,7 @@
             document.getElementById('questionCounterBadge').textContent = `Câu ${currentQuestionIdx + 1}/${total}`;
             document.getElementById('categoryBadge').textContent = q.category;
             document.getElementById('scoreDisplay').textContent = `${score}/${total}`;
+            document.getElementById('pointsDisplay').textContent = `${totalPoints} đ`;
 
             const progressPercent = ((currentQuestionIdx + 1) / total) * 100;
             document.getElementById('progressBar').style.width = `${progressPercent}%`;
@@ -838,19 +1061,28 @@
                 `;
                 optionsList.appendChild(btn);
             });
+
+            // Bắt đầu đếm ngược 30 giây cho câu hỏi
+            startQuestionTimer();
         }
 
         function selectAnswer(selectedIdx) {
             if (hasAnsweredCurrent) return;
             hasAnsweredCurrent = true;
+            stopQuestionTimer();
 
             const q = activeQuestions[currentQuestionIdx];
             const isCorrect = selectedIdx === q.correctIndex;
             const total = activeQuestions.length;
+            let earnedPoints = 0;
 
             if (isCorrect) {
                 score++;
+                // Mỗi câu đúng được 100 điểm cơ bản + tối đa 30 điểm thưởng tốc độ (1 điểm/giây còn lại)
+                earnedPoints = 100 + Math.max(0, timeLeft);
+                totalPoints += earnedPoints;
                 document.getElementById('scoreDisplay').textContent = `${score}/${total}`;
+                document.getElementById('pointsDisplay').textContent = `${totalPoints} đ`;
                 playSound('correct');
             } else {
                 playSound('wrong');
@@ -902,7 +1134,7 @@
                 expIcon.classList.add('bg-emerald-600');
                 expIcon.textContent = '✓';
                 expTitle.classList.add('text-emerald-800');
-                expTitle.textContent = 'Chính xác! Tuyệt vời!';
+                expTitle.textContent = `Chính xác! (+${earnedPoints} điểm)`;
             } else {
                 expBox.classList.add('bg-red-50/90', 'border-red-300');
                 expIcon.classList.add('bg-red-600');
@@ -921,6 +1153,7 @@
         }
 
         function nextQuestion() {
+            stopQuestionTimer();
             playSound('click');
             if (currentQuestionIdx < activeQuestions.length - 1) {
                 currentQuestionIdx++;
@@ -930,12 +1163,118 @@
             }
         }
 
+        function recordPlayerScore() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+
+            // Bỏ đánh dấu lượt cũ để làm nổi bật lượt mới nhất
+            leaderboardData.forEach(item => item.isCurrentTurn = false);
+
+            leaderboardData.push({
+                name: playerName || "Người chơi",
+                correct: score,
+                total: activeQuestions.length,
+                points: totalPoints,
+                timeStr: `${hh}:${mm}`,
+                isUser: true,
+                isCurrentTurn: true
+            });
+
+            // Sắp xếp ưu tiên điểm tổng cao hơn -> số câu đúng nhiều hơn
+            leaderboardData.sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                return b.correct - a.correct;
+            });
+
+            // Giữ tối đa 15 người trên bảng xếp hạng
+            if (leaderboardData.length > 15) {
+                leaderboardData = leaderboardData.slice(0, 15);
+            }
+        }
+
+        function renderLeaderboardHTML(limit = 10) {
+            const list = leaderboardData.slice(0, limit);
+            if (list.length === 0) {
+                return `<div class="text-center py-6 px-4">
+                    <p class="text-stone-600 font-semibold text-sm sm:text-base mb-1">Chưa có người chơi nào trên Bảng Xếp Hạng!</p>
+                    <p class="text-stone-400 text-xs sm:text-sm">Hãy nhập tên và hoàn thành 8 câu hỏi để trở thành người đầu tiên ghi danh.</p>
+                </div>`;
+            }
+
+            const rows = list.map((entry, idx) => {
+                let rankBadge = `<span class="w-7 h-7 rounded-full bg-stone-100 text-stone-700 font-bold text-xs inline-flex items-center justify-center">${idx + 1}</span>`;
+                if (idx === 0) rankBadge = `<span class="text-xl" title="Hạng 1">🥇</span>`;
+                else if (idx === 1) rankBadge = `<span class="text-xl" title="Hạng 2">🥈</span>`;
+                else if (idx === 2) rankBadge = `<span class="text-xl" title="Hạng 3">🥉</span>`;
+
+                const highlightClass = entry.isCurrentTurn
+                    ? "bg-amber-100/90 border-amber-400 font-bold"
+                    : "bg-white border-stone-100 hover:bg-amber-50/40";
+
+                const youTag = entry.isCurrentTurn
+                    ? `<span class="ml-1.5 px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-red-600 text-white">Bạn</span>`
+                    : "";
+
+                return `
+                    <tr class="border-b ${highlightClass} transition-colors">
+                        <td class="py-2.5 px-2 text-center w-12">${rankBadge}</td>
+                        <td class="py-2.5 px-2 text-stone-900 text-sm sm:text-base">
+                            ${entry.name}${youTag}
+                            <div class="text-[11px] text-stone-400 font-normal">${entry.timeStr}</div>
+                        </td>
+                        <td class="py-2.5 px-2 text-center text-xs sm:text-sm font-bold text-emerald-700">
+                            ${entry.correct}/${entry.total} câu
+                        </td>
+                        <td class="py-2.5 px-2 text-right font-extrabold text-red-700 text-sm sm:text-base">
+                            ${entry.points} đ
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="border-b-2 border-amber-200 text-xs font-extrabold text-amber-900 uppercase">
+                            <th class="py-2 px-2 text-center">Hạng</th>
+                            <th class="py-2 px-2 text-left">Người chơi</th>
+                            <th class="py-2 px-2 text-center">Đúng</th>
+                            <th class="py-2 px-2 text-right">Điểm số</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function openLeaderboard() {
+            playSound('click');
+            const fullContainer = document.getElementById('fullLeaderboardContainer');
+            if (fullContainer) {
+                fullContainer.innerHTML = renderLeaderboardHTML(15);
+            }
+            showScreen('screen-leaderboard');
+        }
+
         function showResultScreen() {
+            stopQuestionTimer();
+            recordPlayerScore();
             showScreen('screen-result');
             const total = activeQuestions.length;
             const isQualified = score >= REQUIRED_CORRECT_ANSWERS;
 
+            document.getElementById('resultPlayerName').textContent = playerName;
             document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalTotalPoints').textContent = totalPoints;
+
+            // Render bảng xếp hạng thu gọn ngay dưới kết quả
+            const resultLb = document.getElementById('resultLeaderboardContainer');
+            if (resultLb) {
+                resultLb.innerHTML = renderLeaderboardHTML(10);
+            }
 
             const badgeIcon = document.getElementById('resultBadgeIcon');
             const heading = document.getElementById('resultHeading');
@@ -954,8 +1293,8 @@
 
                 heading.className = "text-2xl sm:text-3xl font-extrabold text-red-900 mb-2";
                 heading.textContent = score === total
-                    ? `Tuyệt Đối! Bạn Đã Đúng Hết ${score}/${total} Câu!`
-                    : `Chúc Mừng! Bạn Đã Đúng ${score}/${total} Câu!`;
+                    ? `Tuyệt Đối! ${playerName} Đã Đúng Hết ${score}/${total} Câu!`
+                    : `Chúc Mừng ${playerName}! Bạn Đã Đúng ${score}/${total} Câu!`;
 
                 subheading.textContent = "Bạn đã vượt qua mốc tối thiểu 6 câu đúng về Văn hóa, Lịch sử & Ẩm thực Việt Nam và mở khóa lượt quay may mắn!";
 
@@ -964,7 +1303,7 @@
 
                 const wheelBadge = document.getElementById('wheelCongratsBadge');
                 if (wheelBadge) {
-                    wheelBadge.innerHTML = `<span>🎉 CHÚC MỪNG BẠN ĐẠT ${score}/${total} CÂU ĐÚNG!</span>`;
+                    wheelBadge.innerHTML = `<span>🎉 CHÚC MỪNG ${playerName.toUpperCase()} ĐẠT ${score}/${total} CÂU ĐÚNG!</span>`;
                 }
 
                 actionsContainer.innerHTML = `
@@ -977,7 +1316,7 @@
                 badgeIcon.textContent = '📚';
 
                 heading.className = "text-2xl sm:text-3xl font-extrabold text-stone-800 mb-2";
-                heading.textContent = "Rất Tiếc! Bạn Chưa Đạt Mốc 6 Câu Đúng";
+                heading.textContent = `Rất Tiếc ${playerName}! Bạn Chưa Đạt Mốc 6 Câu Đúng`;
 
                 subheading.textContent = `Theo thể lệ, bạn cần đoán trúng ít nhất ${REQUIRED_CORRECT_ANSWERS}/${total} câu hỏi để mở khóa Vòng quay may mắn. Hãy thử sức lại nhé!`;
 
@@ -989,7 +1328,7 @@
                         <span>🔄 Thử Sức Lại Với Bộ Câu Hỏi Mới</span>
                     </button>
                     <button onclick="resetGame()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-base transition cursor-pointer">
-                        Xem Lại Thể Lệ
+                        Đổi Tên / Thể Lệ
                     </button>
                 `;
             }
@@ -1061,23 +1400,38 @@
                 ctx.strokeStyle = "#FDE047";
                 ctx.stroke();
 
-                // Vẽ chữ hướng tâm trên từng ô
+                // Vẽ chữ hướng tâm trên từng ô với vùng giới hạn an toàn (tránh nút tâm và viền ngoài)
                 ctx.save();
                 ctx.translate(center, center);
                 ctx.rotate(startAngle + arc / 2);
-                ctx.textAlign = "right";
                 ctx.fillStyle = prize.textColor;
+                ctx.textBaseline = "middle";
 
-                const fontSize = size < 350 ? 11 : 12.5;
+                // Vùng an toàn từ bán kính 54px (ngoài nút QUAY NGAY) đến radius - 14px
+                const innerSafeR = size < 350 ? 48 : 56;
+                const outerSafeR = radius - 14;
+                const maxTextWidth = outerSafeR - innerSafeR;
+
+                // Vẽ số thứ tự gọn ngay sát viền ngoài
+                ctx.textAlign = "right";
+                const numFontSize = size < 350 ? 9.5 : 11;
+                ctx.font = `800 ${numFontSize}px 'Be Vietnam Pro', sans-serif`;
+                ctx.fillText(`#${i + 1}`, outerSafeR, 0);
+
+                // Vẽ nội dung ưu đãi nằm gọn trong khoảng trống giữa nút tâm và số thứ tự
+                const textOuterR = outerSafeR - (size < 350 ? 20 : 24);
+                const availableWidth = textOuterR - innerSafeR;
+                let fontSize = size < 350 ? 9.5 : 11;
                 ctx.font = `700 ${fontSize}px 'Be Vietnam Pro', sans-serif`;
 
-                // Viết nhãn ngắn gọn gọn gàng trong nan quạt
+                // Tự động co cỡ chữ nếu chuỗi vượt quá chiều rộng nan quạt
                 const label = prize.shortLabel;
-                ctx.fillText(label, radius - 16, 4);
+                while (ctx.measureText(label).width > availableWidth && fontSize > 7.5) {
+                    fontSize -= 0.5;
+                    ctx.font = `700 ${fontSize}px 'Be Vietnam Pro', sans-serif`;
+                }
 
-                // Số thứ tự nhỏ ở gần tâm
-                ctx.font = `800 ${fontSize - 1}px 'Be Vietnam Pro', sans-serif`;
-                ctx.fillText(`#${i + 1}`, radius * 0.44, 4);
+                ctx.fillText(label, textOuterR, 0, availableWidth);
 
                 ctx.restore();
             }
@@ -1200,6 +1554,7 @@
         }
 
         function resetGame() {
+            stopQuestionTimer();
             playSound('click');
             const modal = document.getElementById('prizeModal');
             modal.classList.add('hidden');
