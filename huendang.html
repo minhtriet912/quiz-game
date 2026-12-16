@@ -859,11 +859,42 @@
         let isSpinning = false;
         let currentWinningPrize = "";
 
-        // Dữ liệu Bảng Xếp Hạng (đồng bộ trực tuyến từ những người chơi thực sự tham gia)
-        let leaderboardData = [];
+        // Khóa lưu trữ bền vững trên trình duyệt khi chạy độc lập (GitHub Pages)
+        const STORAGE_KEY = "tinh_hoa_vn_leaderboard_v1";
+
+        function loadSavedLeaderboard() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function persistLeaderboardLocally(entries) {
+            try {
+                // Không lưu cờ highlight lượt vừa chơi vào bộ nhớ dài hạn
+                const cleanList = entries.map(item => ({
+                    name: item.name,
+                    correct: item.correct,
+                    total: item.total,
+                    points: item.points,
+                    timeStr: item.timeStr
+                }));
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
+            } catch (e) {
+                console.warn("Storage write skipped:", e);
+            }
+        }
+
+        // Dữ liệu Bảng Xếp Hạng (tải sẵn dữ liệu đã lưu từ trước)
+        let leaderboardData = loadSavedLeaderboard();
 
         window.syncLeaderboardFromCloud = function(entries) {
             leaderboardData = entries;
+            persistLeaderboardLocally(entries);
             const resultLb = document.getElementById('resultLeaderboardContainer');
             if (resultLb) resultLb.innerHTML = renderLeaderboardHTML(10);
             const fullLb = document.getElementById('fullLeaderboardContainer');
@@ -1312,7 +1343,10 @@
                 return b.correct - a.correct;
             });
 
-            // Lưu vĩnh viễn lên hệ thống trực tuyến để người chơi sau mở lên vẫn thấy
+            // Lưu bền vững trên thiết bị để không bị mất khi F5 / tải lại trang GitHub Pages
+            persistLeaderboardLocally(leaderboardData);
+
+            // Lưu vĩnh viễn lên hệ thống trực tuyến nếu có cấu hình đám mây
             if (typeof window.saveScoreToCloud === 'function') {
                 window.saveScoreToCloud(newEntry);
             }
