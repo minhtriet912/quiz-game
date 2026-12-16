@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Hoa Việt Nam - Trò Chơi Trắc Nghiệm & Vòng Quay May Mắn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Tone.js cho hiệu ứng âm thanh tổng hợp mượt mà -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti cho hiệu ứng pháo giấy -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FDF8F0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(185, 28, 28, 0.08) 0%, transparent 45%);
+            min-height: 100vh;
+            color: #291D18;
+        }
+
+        /* Họa tiết trống đồng mờ làm điểm nhấn nền */
+        .bg-pattern {
+            background-image: radial-gradient(#D97706 0.75px, transparent 0.75px), radial-gradient(#D97706 0.75px, #FDF8F0 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Hiệu ứng chuyển màn hình */
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Hiệu ứng rung nhẹ khi chọn sai */
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /* Hiệu ứng nảy nhẹ khi chọn đúng */
+        .pop {
+            animation: pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.025); }
+            100% { transform: scale(1); }
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 9999px;
+        }
+
+        /* Viền kim loại vàng đồng cho vòng quay */
+        .wheel-outer-ring {
+            box-shadow: 
+                0 0 0 10px #991B1B,
+                0 0 0 15px #F59E0B,
+                0 20px 35px -5px rgba(120, 53, 15, 0.35);
+        }
+
+        /* Hiệu ứng nhấp nháy cho nút quay */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 select-none">
+
+    <!-- Thanh điều khiển âm thanh góc trên bên phải -->
+    <div class="w-full max-w-3xl flex justify-between items-center mb-4 px-1">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-700 text-amber-300 shadow-md">
+                <!-- Biểu tượng ngôi sao / trống đồng cách điệu -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L14.85 8.65L22 9.24L16.5 13.97L18.18 21L12 17.27L5.82 21L7.5 13.97L2 9.24L9.15 8.65L12 2Z"/>
+                </svg>
+            </span>
+            <span class="font-bold text-red-900 tracking-tight text-base sm:text-lg">TINH HOA VIỆT NAM</span>
+        </div>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white border border-amber-200 text-amber-900 text-sm font-medium shadow-sm transition active:scale-95" title="Bật/Tắt âm thanh">
+            <span id="soundIcon">🔊</span>
+            <span id="soundText" class="hidden sm:inline">Âm thanh: Bật</span>
+        </button>
+    </div>
+
+    <!-- Container chính -->
+    <main class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border-2 border-amber-200/80 overflow-hidden relative">
+        
+        <!-- Dải trang trí đỉnh thẻ mang sắc đỏ son & vàng đồng -->
+        <div class="h-2.5 w-full bg-gradient-to-r from-red-800 via-amber-500 to-red-800"></div>
+
+        <!-- ========================================================= -->
+        <!-- MÀN HÌNH 1: THỂ LỆ CHƠI (WELCOME / RULES SCREEN)          -->
+        <!-- ========================================================= -->
+        <section id="screen-rules" class="p-6 sm:p-10 text-center fade-in">
+            <!-- Huy hiệu trang trí -->
+            <div class="mx-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-red-700 to-red-900 border-4 border-amber-400 shadow-lg flex items-center justify-center mb-6 relative">
+                <svg class="w-11 h-11 sm:w-12 sm:h-12 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span class="absolute -bottom-2 bg-amber-400 text-red-950 text-xs font-extrabold px-3 py-0.5 rounded-full shadow">QUIZ GAME</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-red-900 mb-3 tracking-tight">
+                Trò Chơi Trắc Nghiệm Văn Hóa, Lịch Sử & Ẩm Thực Việt Nam
+            </h1>
+            <p class="text-amber-800/90 text-sm sm:text-base max-w-xl mx-auto mb-8">
+                Thử thách kiến thức của bạn qua 8 câu hỏi ngẫu nhiên đặc sắc về lịch sử hào hùng, danh lam thắng cảnh và tinh hoa ẩm thực ba miền.
+            </p>
+
+            <!-- Khung Thể lệ chơi nổi bật -->
+            <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-5 sm:p-7 mb-8 text-left shadow-inner relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-red-700 text-white flex items-center justify-center shrink-0 shadow">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold text-red-900 uppercase tracking-wide">Thể Lệ Trò Chơi</h2>
+                </div>
+
+                <!-- Nội dung thể lệ chính theo yêu cầu -->
+                <p class="text-base sm:text-lg font-semibold text-stone-800 bg-white p-4 rounded-xl border border-amber-200 shadow-sm leading-relaxed mb-4">
+                    "Câu hỏi gồm 4 đáp án, bạn phải chọn đáp án đúng và khi đoán trúng 6 câu hỏi bạn sẽ được quay vòng quay may mắn."
+                </p>
+
+                <ul class="space-y-2.5 text-sm sm:text-base text-stone-700">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-red-700 font-bold mt-0.5">✦</span>
+                        <span>Mỗi lượt chơi gồm <strong>8 câu hỏi</strong> trắc nghiệm (A, B, C, D) được chọn ngẫu nhiên từ kho kiến thức.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-red-700 font-bold mt-0.5">✦</span>
+                        <span>Trả lời đúng từ <strong>6/8 câu trở lên</strong> để mở khóa <strong>Vòng Quay May Mắn</strong> nhận ưu đãi quà tặng hấp dẫn.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-red-700 font-bold mt-0.5">✦</span>
+                        <span>Nếu chưa đạt mốc 6 câu đúng, bạn có thể thử sức lại với bộ câu hỏi ngẫu nhiên mới bất cứ lúc nào!</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Nút Bắt đầu chơi -->
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-red-900/25 transform transition hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3 mx-auto cursor-pointer">
+                <span>BẮT ĐẦU CHƠI</span>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÀN HÌNH 2: CÂU HỎI TRẮC NGHIỆM (QUIZ SCREEN)             -->
+        <!-- ========================================================= -->
+        <section id="screen-quiz" class="hidden p-5 sm:p-8 md:p-10">
+            <!-- Thanh thông tin tiến độ & Điểm số -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span id="questionCounterBadge" class="px-3.5 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-sm sm:text-base border border-red-200">
+                        Câu 1/8
+                    </span>
+                    <span id="categoryBadge" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm">
+                        Lịch sử
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-xl">
+                    <span class="text-emerald-700 font-semibold text-sm">Đúng:</span>
+                    <span id="scoreDisplay" class="text-emerald-800 font-extrabold text-base">0/8</span>
+                </div>
+            </div>
+
+            <!-- Thanh Progress Bar -->
+            <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden mb-7 border border-stone-200/80">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-red-700 to-amber-500 transition-all duration-500 rounded-full" style="width: 12.5%;"></div>
+            </div>
+
+            <!-- Nội dung câu hỏi -->
+            <div id="questionContainer" class="fade-in">
+                <h2 id="questionText" class="text-lg sm:text-2xl font-bold text-stone-900 leading-snug mb-6">
+                    <!-- Nội dung câu hỏi sẽ được render bằng JS -->
+                </h2>
+
+                <!-- Danh sách 4 đáp án -->
+                <div id="optionsList" class="grid grid-cols-1 gap-3.5 mb-6">
+                    <!-- Các nút đáp án A, B, C, D sẽ được render bằng JS -->
+                </div>
+
+                <!-- Khung giải thích kiến thức sau khi chọn đáp án -->
+                <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="explanationIcon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-white">
+                            ✓
+                        </div>
+                        <div>
+                            <h4 id="explanationTitle" class="font-bold text-base mb-1">Chính xác!</h4>
+                            <p id="explanationText" class="text-sm sm:text-base leading-relaxed text-stone-700"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khu vực nút điều hướng tiếp theo -->
+                <div class="flex justify-end pt-2">
+                    <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-base sm:text-lg shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="nextBtnLabel">Câu tiếp theo</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÀN HÌNH 3: TỔNG KẾT KẾT QUẢ (RESULT SCREEN)              -->
+        <!-- ========================================================= -->
+        <section id="screen-result" class="hidden p-6 sm:p-10 text-center fade-in">
+            <div id="resultBadgeIcon" class="mx-auto w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg border-4">
+                <!-- Icon cúp hoặc động viên -->
+            </div>
+
+            <h2 id="resultHeading" class="text-2xl sm:text-3xl font-extrabold mb-2">
+                <!-- Tiêu đề kết quả -->
+            </h2>
+
+            <p id="resultSubheading" class="text-stone-600 text-base sm:text-lg max-w-lg mx-auto mb-6">
+                <!-- Lời nhắn kết quả -->
+            </p>
+
+            <!-- Bảng điểm tổng kết -->
+            <div class="max-w-sm mx-auto bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-8">
+                <div class="text-sm font-semibold text-amber-800 uppercase tracking-wider mb-1">Thành tích của bạn</div>
+                <div class="text-4xl sm:text-5xl font-black text-red-800 my-2">
+                    <span id="finalScore">0</span><span class="text-2xl text-amber-700">/8</span>
+                </div>
+                <div id="resultRuleStatus" class="text-xs sm:text-sm font-medium mt-2 px-3 py-1.5 rounded-lg inline-block">
+                    <!-- Trạng thái mở khóa vòng quay -->
+                </div>
+            </div>
+
+            <!-- Các nút hành động -->
+            <div id="resultActions" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <!-- Sẽ render nút Quay Vòng Quay May Mắn (nếu 10/10) hoặc Chơi Lại Từ Đầu -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MÀN HÌNH 4: VÒNG QUAY MAY MẮN (LUCKY WHEEL SCREEN)        -->
+        <!-- ========================================================= -->
+        <section id="screen-wheel" class="hidden p-5 sm:p-8 md:p-10 text-center fade-in">
+            <div id="wheelCongratsBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm mb-3">
+                <span>🎉 CHÚC MỪNG BẠN ĐÃ ĐẠT MỐC NHẬN THƯỞNG!</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-red-900 mb-2">
+                Vòng Quay May Mắn
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base mb-6">
+                Bạn đã xuất sắc hoàn thành thử thách kiến thức. Hãy nhấn <strong>QUAY NGAY</strong> để nhận ưu đãi đặc biệt!
+            </p>
+
+            <!-- Khu vực Vòng Quay Canvas -->
+            <div class="relative mx-auto w-full max-w-[330px] sm:max-w-[410px] aspect-square flex items-center justify-center my-4">
+                <!-- Kim chỉ ở đỉnh (12 giờ) -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+                    <svg width="42" height="48" viewBox="0 0 42 48" fill="none">
+                        <path d="M21 48L3 14C3 6.26801 11.0589 0 21 0C30.9411 0 39 6.26801 39 14L21 48Z" fill="#DC2626" stroke="#FDE047" stroke-width="3"/>
+                        <circle cx="21" cy="14" r="5" fill="#FEF08A"/>
+                    </svg>
+                </div>
+
+                <!-- Canvas vẽ vòng quay -->
+                <div class="w-full h-full rounded-full wheel-outer-ring overflow-hidden relative bg-amber-100">
+                    <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- Nút QUAY NGAY ở tâm vòng quay -->
+                <button id="spinBtn" onclick="spinWheel()" class="absolute z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-600 border-4 border-white text-red-950 font-black text-sm sm:text-base shadow-xl flex flex-col items-center justify-center leading-tight cursor-pointer transition transform hover:scale-105 active:scale-95 pulse-glow">
+                    <span>QUAY</span>
+                    <span>NGAY</span>
+                </button>
+            </div>
+
+            <!-- Nút phụ bên dưới -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="spinBtnBottom" onclick="spinWheel()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-red-700 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold text-base sm:text-lg shadow-lg transition cursor-pointer">
+                    🎯 QUAY VÒNG QUAY MAY MẮN
+                </button>
+            </div>
+
+            <!-- Bảng chú thích đầy đủ 10 phần thưởng trên vòng quay -->
+            <div class="mt-8 text-left bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5">
+                <h3 class="text-xs sm:text-sm font-extrabold text-red-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <span>🎁 Danh sách 10 ưu đãi trên vòng quay:</span>
+                </h3>
+                <div id="prizeLegendList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-700">
+                    <!-- Danh sách chi tiết 10 phần thưởng được render tự động bằng JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer nhỏ gọn -->
+    <footer class="mt-6 text-center text-xs sm:text-sm text-amber-900/70">
+        Khám phá vẻ đẹp Văn hóa, Lịch sử & Ẩm thực Việt Nam
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- POPUP THÔNG BÁO PHẦN THƯỞNG TRÚNG GIẢI (MODAL)            -->
+    <!-- ========================================================= -->
+    <div id="prizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center border-4 border-amber-400 shadow-2xl relative fade-in">
+            <!-- Biểu tượng hộp quà -->
+            <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-red-600 text-white flex items-center justify-center text-4xl shadow-lg mb-4 animate-bounce">
+                🎁
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-800 font-bold text-xs uppercase tracking-wider mb-2">
+                Chúc mừng bạn đã trúng ưu đãi
+            </span>
+
+            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mb-2">
+                Phần Quà Của Bạn!
+            </h3>
+
+            <p class="text-stone-600 text-xs sm:text-sm mb-3">Hãy chụp màn hình hoặc sao chép ưu đãi dưới đây để sử dụng:</p>
+
+            <div class="bg-gradient-to-r from-amber-50 via-yellow-100 to-amber-50 border-2 border-amber-400 rounded-2xl p-4 mb-5 shadow-inner">
+                <p id="prizeResultText" class="text-lg sm:text-xl font-black text-red-700 leading-snug">
+                    <!-- Tên phần thưởng đầy đủ -->
+                </p>
+            </div>
+
+            <div id="modalActions" class="flex flex-col gap-2.5 justify-center">
+                <button id="copyPrizeBtn" onclick="copyWinningPrize()" class="w-full py-3 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-red-950 font-extrabold text-sm sm:text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>📋 Sao chép nội dung ưu đãi</span>
+                </button>
+                <button onclick="resetGame()" class="w-full py-3.5 px-6 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer">
+                    🔄 Chơi lại từ đầu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+        /**
+         * 1. DỮ LIỆU 15 CÂU HỎI TRẮC NGHIỆM (ĐÃ RÚT GỌN CÂU DÀI DƯỚI 120 KÝ TỰ)
+         */
+        const quizQuestions = [
+            {
+                number: 1,
+                category: "Lịch sử Việt Nam",
+                question: "Vị anh hùng dân tộc nào đã lãnh đạo cuộc khởi nghĩa đánh tan quân Nam Hán trên sông Bạch Đằng năm 938?",
+                options: [
+                    "Lý Thường Kiệt",
+                    "Trần Hưng Đạo",
+                    "Ngô Quyền",
+                    "Đinh Bộ Lĩnh"
+                ],
+                correctIndex: 2, // C. Ngô Quyền
+                explanation: "Năm 938, Ngô Quyền sử dụng kế cắm cọc gỗ đầu bịt sắt nhọn dưới lòng sông Bạch Đằng, đánh tan quân Nam Hán, chấm dứt hơn 1.000 năm Bắc thuộc và mở ra kỷ nguyên độc lập tự chủ lâu dài."
+            },
+            {
+                number: 2,
+                category: "Văn hóa Truyền thống",
+                question: "Loại bánh truyền thống hình vuông tượng trưng cho Đất trong sự tích thời Hùng Vương có tên là gì?",
+                options: [
+                    "Bánh chưng",
+                    "Bánh giầy",
+                    "Bánh tét",
+                    "Bánh ít"
+                ],
+                correctIndex: 0, // A. Bánh chưng
+                explanation: "Theo truyền thuyết thời Hùng Vương thứ 6, hoàng tử Lang Liêu đã làm bánh chưng hình vuông (tượng trưng cho Đất) và bánh giầy hình tròn (tượng trưng cho Trời) để dâng lên vua cha."
+            },
+            {
+                number: 3,
+                category: "Tinh hoa Ẩm thực",
+                question: "Nhóm gia vị thảo mộc đặc trưng nào thường được nướng thơm để tạo mùi vị cho nước dùng phở truyền thống Việt Nam?",
+                options: [
+                    "Nghệ, riềng và sả",
+                    "Quế, hồi và thảo quả",
+                    "Tiêu xanh, ớt hiểm và tỏi",
+                    "Mắc khén, hạt dổi và gừng"
+                ],
+                correctIndex: 1, // B. Quế, hồi và thảo quả
+                explanation: "Quế chi, đại hồi (hoa hồi) và thảo quả cùng gừng, hành khô nướng cháy cạnh là linh hồn tạo nên hương thơm nồng nàn, thanh tao đặc trưng của nồi nước dùng phở truyền thống."
+            },
+            {
+                number: 4,
+                category: "Ẩm thực Miền Trung",
+                question: "Món mì Quảng là đặc sản trứ danh của tỉnh/thành nào ở miền Trung Việt Nam?",
+                options: [
+                    "Quảng Nam (và Đà Nẵng)",
+                    "Quảng Bình",
+                    "Quảng Trị",
+                    "Quảng Ngãi"
+                ],
+                correctIndex: 0, // A. Quảng Nam (và Đà Nẵng)
+                explanation: "Mì Quảng là món ăn biểu tượng của vùng đất Quảng Nam và Đà Nẵng, nổi bật với sợi mì gạo dày dặn, nước dùng (nước nhưn) đậm đà sâm sấp ăn kèm bánh tráng mè và rau sống."
+            },
+            {
+                number: 5,
+                category: "Di sản Văn hóa",
+                question: "Thành nhà Hồ (Tây Đô) – di sản văn hóa thế giới nổi tiếng với kiến trúc bằng đá độc đáo được xây dựng vào cuối thế kỷ XIV – nằm ở tỉnh nào của Việt Nam?",
+                options: [
+                    "Ninh Bình",
+                    "Nghệ An",
+                    "Thanh Hóa",
+                    "Hà Tĩnh"
+                ],
+                correctIndex: 2, // C. Thanh Hóa
+                explanation: "Thành nhà Hồ (thuộc huyện Vĩnh Lộc, tỉnh Thanh Hóa) được Hồ Quý Ly cho xây dựng năm 1397 bằng những khối đá xanh khổng lồ ghép khít nhau mà không cần chất kết dính, được UNESCO công nhận là Di sản Văn hóa Thế giới năm 2011."
+            },
+            {
+                number: 6,
+                category: "Lịch sử Hiện đại",
+                question: "Việt Nam chính thức trở thành thành viên thứ 7 của Hiệp hội các Quốc gia Đông Nam Á (ASEAN) – dấu mốc khởi đầu quan trọng cho tiến trình hội nhập khu vực và quốc tế của đất nước – vào ngày tháng năm nào?",
+                options: [
+                    "Ngày 30/4/1975",
+                    "Ngày 2/9/1986",
+                    "Ngày 28/7/1995",
+                    "Ngày 11/1/2007"
+                ],
+                correctIndex: 2, // C. Ngày 28/7/1995
+                explanation: "Ngày 28/7/1995, tại Hội nghị Bộ trưởng Ngoại giao ASEAN lần thứ 28 ở Brunei, Việt Nam chính thức gia nhập và trở thành thành viên thứ 7 của ASEAN."
+            },
+            {
+                number: 7,
+                category: "Văn hóa & Ngôn ngữ",
+                question: "Nhóm 3 từ vựng ẩm thực Việt Nam nào đã chính thức được đưa vào Từ điển tiếng Anh Oxford (Oxford English Dictionary - OED) nguyên bản tiếng Việt mà không cần dịch nghĩa sang tiếng Anh?",
+                options: [
+                    "Phở (Pho), Bánh mì (Banh mi) và Cơm tấm (Com tam)",
+                    "Bún chả (Bun cha), Cao lầu (Cao lau) và Gỏi cuốn (Goi cuon)",
+                    "Bánh xèo (Banh xeo), Chả giò (Cha gio) và Bún bò Huế (Bun bo Hue)",
+                    "Nem rán (Nem ran), Cháo lòng (Chao long) và Bánh cuốn (Banh cuon)"
+                ],
+                correctIndex: 0, // A. Phở, Bánh mì và Cơm tấm
+                explanation: "Sau 'Pho' (2007) và 'Banh mi' (2011), từ 'Com tam' (Cơm tấm) cũng đã được Từ điển tiếng Anh Oxford (OED) ghi nhận nguyên bản tiếng Việt, khẳng định sức lan tỏa mạnh mẽ của ẩm thực Việt toàn cầu."
+            },
+            {
+                number: 8,
+                category: "Bánh Dân Gian",
+                question: "Loại bánh nào của miền Trung thường có hình tam giác hoặc hình chóp nhỏ, gói bằng lá dong hoặc lá chuối, bên trong có nhân tôm thịt hoặc đậu xanh?",
+                options: [
+                    "Bánh ít",
+                    "Bánh giò",
+                    "Bánh tẻ",
+                    "Bánh gio"
+                ],
+                correctIndex: 0, // A. Bánh ít
+                explanation: "Bánh ít (như bánh ít lá gai Bình Định hay bánh ít nhân tôm thịt miền Trung) có hình chóp nhọn đặc trưng, vỏ nếp dẻo thơm bao bọc nhân đậu xanh hoặc tôm thịt đậm đà."
+            },
+            {
+                number: 9,
+                category: "Ẩm thực Nam Bộ",
+                question: "Thức uống giải nhiệt Nam Bộ nấu từ hoa atisô đỏ, rong biển, mía lau, rễ tranh được gọi chung là gì?",
+                options: [
+                    "Trà bát bảo",
+                    "Nước sâm (nước mát)",
+                    "Trà mạn sen",
+                    "Nước vối"
+                ],
+                correctIndex: 1, // B. Nước sâm (nước mát)
+                explanation: "Nước sâm (hay nước mát) là thức uống giải nhiệt quen thuộc trên đường phố Nam Bộ, được nấu từ các thảo mộc thiên nhiên như mía lau, rễ tranh, bông cúc, la hán quả, sâm rong biển hoặc atisô đỏ."
+            },
+            {
+                number: 10,
+                category: "Đặc sản Tây Bắc",
+                question: "Loại gia vị Tây Bắc nào có vị cay tê, hương thơm nồng, thường dùng để ướp thịt gác bếp và cá nướng pa pỉnh tộp?",
+                options: [
+                    "Mắc khén và hạt dổi",
+                    "Tiêu sọ Phú Quốc",
+                    "Thảo quả và đại hồi",
+                    "Riềng nếp và mẻ"
+                ],
+                correctIndex: 0, // A. Mắc khén và hạt dổi
+                explanation: "Mắc khén (được ví như 'tiêu rừng' Tây Bắc) kết hợp cùng hạt dổi nướng thơm tạo nên cặp gia vị huyền thoại không thể thiếu trong món chẩm chéo, thịt trâu gác bếp và cá nướng pa pỉnh tộp."
+            },
+            {
+                number: 11,
+                category: "Đặc sản Hà Nội",
+                question: "Thức quà đặc sản làm từ quả mơ, sấu, gừng ngào đường và cam thảo của Hà Nội gọi là gì?",
+                options: [
+                    "Mứt dừa",
+                    "Ô mai",
+                    "Bánh cốm",
+                    "Kẹo lạc"
+                ],
+                correctIndex: 1, // B. Ô mai
+                explanation: "Ô mai (xí muội) là thức quà tinh hoa của ẩm thực Hà thành, kết hợp hài hòa đủ vị chua, cay, mặn, ngọt từ mơ, sấu, mận, gừng, cam thảo."
+            },
+            {
+                number: 12,
+                category: "Ẩm thực Đường phố",
+                question: "Món bánh kẹp nhân thịt, pate, rau thơm và đồ chua nổi tiếng toàn cầu của Việt Nam tên là gì?",
+                options: [
+                    "Bánh mì",
+                    "Bánh bao",
+                    "Bánh cuốn",
+                    "Bánh tiêu"
+                ],
+                correctIndex: 0, // A. Bánh mì
+                explanation: "Bánh mì Việt Nam với lớp vỏ giòn rụm hòa quyện cùng pate béo ngậy, thịt nguội, đồ chua, rau thơm và nước sốt đậm đà nhiều lần được vinh danh trong top món ăn đường phố ngon nhất thế giới."
+            },
+            {
+                number: 13,
+                category: "Truyền thuyết Hùng Vương",
+                question: "Vị vua nào thời Hùng Vương đã nằm mộng được thần mách bảo cách làm bánh chưng, bánh giầy dâng vua cha?",
+                options: [
+                    "An Dương Vương",
+                    "Lang Liêu",
+                    "Mai An Tiêm",
+                    "Sơn Tinh"
+                ],
+                correctIndex: 1, // B. Lang Liêu
+                explanation: "Hoàng tử Lang Liêu (con trai thứ 18 của Hùng Vương thứ 6) được thần báo mộng dùng hạt gạo nếp quý giá làm thành bánh chưng và bánh giầy, sau đó được truyền ngôi vua."
+            },
+            {
+                number: 14,
+                category: "Trái cây Nam Bộ",
+                question: "Loại quả nào được mệnh danh là \"Vua của các loại trái cây\" ở miền Tây, nổi tiếng tại Cái Mơn và Cai Lậy?",
+                options: [
+                    "Chôm chôm",
+                    "Măng cụt",
+                    "Sầu riêng",
+                    "Vú sữa"
+                ],
+                correctIndex: 2, // C. Sầu riêng
+                explanation: "Sầu riêng được mệnh danh là 'Vua của các loại trái cây' nhờ hương vị béo ngậy, thơm nồng đặc trưng, nổi tiếng bậc nhất ở vùng Cái Mơn (Bến Tre) và Cai Lậy (Tiền Giang)."
+            },
+            {
+                number: 15,
+                category: "Đặc sản Đà Nẵng",
+                question: "Đặc sản Đà Nẵng làm từ thịt heo hai đầu da luộc cuốn bánh tráng, rau sống và chấm mắm nêm có tên là gì?",
+                options: [
+                    "Bánh tráng cuốn thịt heo",
+                    "Nem lụi",
+                    "Bò bía",
+                    "Gỏi cuốn tôm thịt"
+                ],
+                correctIndex: 0, // A. Bánh tráng cuốn thịt heo
+                explanation: "Bánh tráng cuốn thịt heo hai đầu da là món đặc sản trứ danh của Đà Nẵng, gây thương nhớ bởi lát thịt heo luộc mềm ngọt có mỡ da ở hai đầu, cuốn cùng bánh tráng, mì lá, rau sống và chấm mắm nêm."
+            }
+        ];
+
+        /**
+         * 2. CẤU HÌNH 10 Ô PHẦN THƯỞNG VÒNG QUAY MAY MẮN THEO DANH SÁCH NGƯỜI DÙNG
+         */
+        const wheelPrizes = [
+            {
+                shortLabel: "Giảm 15k Combo Quà",
+                fullLabel: "Giảm 15k khi mua Combo Quà (còn 60k)",
+                color: "#B91C1C",
+                textColor: "#FEF08A"
+            },
+            {
+                shortLabel: "Giảm 10k đơn 50k+",
+                fullLabel: "Giảm 10k cho đơn từ 50k",
+                color: "#F59E0B",
+                textColor: "#451A03"
+            },
+            {
+                shortLabel: "Giảm 5k đơn 30k+",
+                fullLabel: "Giảm 5k cho đơn từ 30k",
+                color: "#065F46",
+                textColor: "#FEF9C3"
+            },
+            {
+                shortLabel: "Giảm 20% Quà lưu niệm",
+                fullLabel: "Giảm 20% khi mua từ 2 món quà lưu niệm",
+                color: "#FBBF24",
+                textColor: "#451A03"
+            },
+            {
+                shortLabel: "Combo 75k + Ngọc Lộ",
+                fullLabel: "Mua Combo Quà (75k) — Tặng 1 Hoàng Kim Ngọc Lộ",
+                color: "#991B1B",
+                textColor: "#FFFFFF"
+            },
+            {
+                shortLabel: "1 Quà + 1 Thịt Nướng",
+                fullLabel: "Mua 1 quà lưu niệm — Tặng 1 xiên Thịt Nướng",
+                color: "#FDE68A",
+                textColor: "#78350F"
+            },
+            {
+                shortLabel: "Sụm Lào + Ngọc Lộ",
+                fullLabel: "Mua 1 Sụm Lào (25k) — Tặng 1 Hoàng Kim Ngọc Lộ",
+                color: "#047857",
+                textColor: "#FFFFFF"
+            },
+            {
+                shortLabel: "Bánh Đá/Khoai + Thịt",
+                fullLabel: "Mua Bánh Đá / Khoai Bong Bóng (20k) — Tặng 1 xiên Thịt Nướng",
+                color: "#D97706",
+                textColor: "#FFFFFF"
+            },
+            {
+                shortLabel: "Mua 2 Tặng 1 Ngọc Lộ",
+                fullLabel: "Mua 2 Tặng 1 Hoàng Kim Ngọc Lộ",
+                color: "#7F1D1D",
+                textColor: "#FDE047"
+            },
+            {
+                shortLabel: "Mua 3 Tặng 1 Thịt Nướng",
+                fullLabel: "Mua 3 Tặng 1 Thịt Nướng Rau Cải Mèo",
+                color: "#FCD34D",
+                textColor: "#78350F"
+            }
+        ];
+
+        /**
+         * 3. TRẠNG THÁI TRÒ CHƠI (STATE) & CẤU HÌNH SỐ LƯỢNG CÂU HỎI
+         */
+        const QUESTIONS_PER_GAME = 8; // Lấy ngẫu nhiên 8 câu từ kho 15 câu hỏi
+        const REQUIRED_CORRECT_ANSWERS = 6; // Đúng từ 6/8 câu sẽ được quay vòng quay may mắn
+
+        let activeQuestions = []; // Danh sách 8 câu hỏi đã được rút ngẫu nhiên và xáo trộn cho lượt chơi hiện tại
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let hasAnsweredCurrent = false;
+        let soundEnabled = true;
+
+        // Hàm xáo trộn mảng chuẩn xác bằng thuật toán Fisher-Yates
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Rút ngẫu nhiên 8 câu từ kho 15 câu hỏi và đảo ngẫu nhiên vị trí 4 đáp án A, B, C, D
+        function prepareShuffledQuiz() {
+            const selectedQuestions = shuffleArray(quizQuestions).slice(0, QUESTIONS_PER_GAME);
+            return selectedQuestions.map((q) => {
+                // Gắn cờ đánh dấu đáp án đúng trước khi xáo trộn 4 lựa chọn
+                const taggedOptions = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.correctIndex
+                }));
+                const shuffledOptions = shuffleArray(taggedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+
+                return {
+                    ...q,
+                    options: shuffledOptions.map(opt => opt.text),
+                    correctIndex: newCorrectIndex
+                };
+            });
+        }
+
+        // Trạng thái Vòng quay
+        let wheelAngle = 0; // radian
+        let isSpinning = false;
+        let currentWinningPrize = "";
+        let synth = null;
+
+        /**
+         * 4. HỆ THỐNG ÂM THANH (TONE.JS)
+         */
+        async function initAudio() {
+            try {
+                if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                if (!synth && typeof Tone !== 'undefined') {
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    synth.volume.value = -8;
+                }
+            } catch (e) {
+                console.warn("Audio init skipped:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+            if (soundEnabled) {
+                icon.textContent = "🔊";
+                text.textContent = "Âm thanh: Bật";
+                playSound('click');
+            } else {
+                icon.textContent = "🔇";
+                text.textContent = "Âm thanh: Tắt";
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled || !synth) return;
+            try {
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease("E5", "16n", now);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.08);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.16);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("E3", "8n", now);
+                    synth.triggerAttackRelease("Eb3", "4n", now + 0.12);
+                } else if (type === 'tick') {
+                    synth.triggerAttackRelease("A5", "64n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                    synth.triggerAttackRelease(["D5", "F#5", "A5"], "8n", now + 0.15);
+                    synth.triggerAttackRelease(["E5", "G#5", "B5"], "8n", now + 0.30);
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "2n", now + 0.45);
+                }
+            } catch (e) {
+                // Bỏ qua lỗi âm thanh nếu trình duyệt chặn autoplay
+            }
+        }
+
+        /**
+         * 5. ĐIỀU HƯỚNG MÀN HÌNH & LUỒNG CHƠI TRẮC NGHIỆM
+         */
+        function showScreen(screenId) {
+            const screens = ['screen-rules', 'screen-quiz', 'screen-result', 'screen-wheel'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === screenId) {
+                        el.classList.remove('hidden');
+                        el.classList.remove('fade-in');
+                        void el.offsetWidth; // Trigger reflow
+                        el.classList.add('fade-in');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        async function startQuiz() {
+            await initAudio();
+            playSound('click');
+            activeQuestions = prepareShuffledQuiz();
+            currentQuestionIdx = 0;
+            score = 0;
+            hasAnsweredCurrent = false;
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const total = activeQuestions.length;
+            const q = activeQuestions[currentQuestionIdx];
+            hasAnsweredCurrent = false;
+
+            // Cập nhật thanh trạng thái và tiến độ
+            document.getElementById('questionCounterBadge').textContent = `Câu ${currentQuestionIdx + 1}/${total}`;
+            document.getElementById('categoryBadge').textContent = q.category;
+            document.getElementById('scoreDisplay').textContent = `${score}/${total}`;
+
+            const progressPercent = ((currentQuestionIdx + 1) / total) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Render nội dung câu hỏi
+            const qContainer = document.getElementById('questionContainer');
+            qContainer.classList.remove('fade-in');
+            void qContainer.offsetWidth;
+            qContainer.classList.add('fade-in');
+
+            document.getElementById('questionText').textContent = q.question;
+
+            // Ẩn giải thích & nút câu tiếp theo
+            const expBox = document.getElementById('explanationBox');
+            expBox.classList.add('hidden');
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.classList.add('hidden');
+
+            // Render 4 đáp án A, B, C, D
+            const optionsList = document.getElementById('optionsList');
+            optionsList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-stone-200 bg-white hover:border-amber-400 hover:bg-amber-50/60 transition-all flex items-center gap-4 group cursor-pointer shadow-sm";
+                btn.onclick = () => selectAnswer(idx);
+
+                btn.innerHTML = `
+                    <span class="option-letter w-10 h-10 rounded-xl bg-amber-100 text-amber-900 group-hover:bg-red-700 group-hover:text-white font-extrabold text-base flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="option-text text-stone-800 font-semibold text-base sm:text-lg leading-snug flex-1">
+                        ${optText}
+                    </span>
+                    <span class="option-status text-xl font-bold shrink-0"></span>
+                `;
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const q = activeQuestions[currentQuestionIdx];
+            const isCorrect = selectedIdx === q.correctIndex;
+            const total = activeQuestions.length;
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('scoreDisplay').textContent = `${score}/${total}`;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            // Cập nhật giao diện các nút đáp án
+            const optionButtons = document.querySelectorAll('#optionsList .option-btn');
+            optionButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-amber-400', 'hover:bg-amber-50/60', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const letterSpan = btn.querySelector('.option-letter');
+                const statusSpan = btn.querySelector('.option-status');
+
+                if (idx === q.correctIndex) {
+                    // Đáp án đúng luôn tô xanh lá
+                    btn.classList.remove('border-stone-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'pop');
+                    letterSpan.classList.remove('bg-amber-100', 'text-amber-900');
+                    letterSpan.classList.add('bg-emerald-600', 'text-white');
+                    statusSpan.textContent = '✓';
+                    statusSpan.classList.add('text-emerald-600');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    // Đáp án chọn sai tô đỏ
+                    btn.classList.remove('border-stone-200', 'bg-white');
+                    btn.classList.add('border-red-500', 'bg-red-50', 'shake');
+                    letterSpan.classList.remove('bg-amber-100', 'text-amber-900');
+                    letterSpan.classList.add('bg-red-600', 'text-white');
+                    statusSpan.textContent = '✕';
+                    statusSpan.classList.add('text-red-600');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Hiển thị khung giải thích kiến thức
+            const expBox = document.getElementById('explanationBox');
+            const expIcon = document.getElementById('explanationIcon');
+            const expTitle = document.getElementById('explanationTitle');
+            const expText = document.getElementById('explanationText');
+
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200');
+            expIcon.classList.remove('bg-emerald-600', 'bg-red-600');
+            expTitle.classList.remove('text-emerald-800', 'text-red-800');
+
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-50/90', 'border-emerald-300');
+                expIcon.classList.add('bg-emerald-600');
+                expIcon.textContent = '✓';
+                expTitle.classList.add('text-emerald-800');
+                expTitle.textContent = 'Chính xác! Tuyệt vời!';
+            } else {
+                expBox.classList.add('bg-red-50/90', 'border-red-300');
+                expIcon.classList.add('bg-red-600');
+                expIcon.textContent = '!';
+                expTitle.classList.add('text-red-800');
+                expTitle.textContent = 'Chưa chính xác rồi!';
+            }
+
+            expText.textContent = q.explanation;
+
+            // Hiển thị nút Tiếp theo hoặc Xem kết quả
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const nextBtnLabel = document.getElementById('nextBtnLabel');
+            nextBtnLabel.textContent = (currentQuestionIdx < total - 1) ? 'Câu tiếp theo' : 'Xem kết quả';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (currentQuestionIdx < activeQuestions.length - 1) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            showScreen('screen-result');
+            const total = activeQuestions.length;
+            const isQualified = score >= REQUIRED_CORRECT_ANSWERS;
+
+            document.getElementById('finalScore').textContent = score;
+
+            const badgeIcon = document.getElementById('resultBadgeIcon');
+            const heading = document.getElementById('resultHeading');
+            const subheading = document.getElementById('resultSubheading');
+            const ruleStatus = document.getElementById('resultRuleStatus');
+            const actionsContainer = document.getElementById('resultActions');
+
+            badgeIcon.className = "mx-auto w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg border-4 text-4xl";
+
+            if (isQualified) {
+                playSound('win');
+                triggerConfetti();
+
+                badgeIcon.classList.add('bg-gradient-to-br', 'from-amber-400', 'to-red-600', 'border-amber-200', 'text-white');
+                badgeIcon.textContent = '🏆';
+
+                heading.className = "text-2xl sm:text-3xl font-extrabold text-red-900 mb-2";
+                heading.textContent = score === total
+                    ? `Tuyệt Đối! Bạn Đã Đúng Hết ${score}/${total} Câu!`
+                    : `Chúc Mừng! Bạn Đã Đúng ${score}/${total} Câu!`;
+
+                subheading.textContent = "Bạn đã vượt qua mốc tối thiểu 6 câu đúng về Văn hóa, Lịch sử & Ẩm thực Việt Nam và mở khóa lượt quay may mắn!";
+
+                ruleStatus.className = "text-xs sm:text-sm font-bold mt-2 px-4 py-1.5 rounded-xl inline-block bg-emerald-100 text-emerald-800 border border-emerald-300";
+                ruleStatus.textContent = `✅ Đạt điều kiện (${score}/${total} câu — yêu cầu tối thiểu ${REQUIRED_CORRECT_ANSWERS} câu)`;
+
+                const wheelBadge = document.getElementById('wheelCongratsBadge');
+                if (wheelBadge) {
+                    wheelBadge.innerHTML = `<span>🎉 CHÚC MỪNG BẠN ĐẠT ${score}/${total} CÂU ĐÚNG!</span>`;
+                }
+
+                actionsContainer.innerHTML = `
+                    <button onclick="openLuckyWheel()" class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-amber-500 hover:from-red-800 hover:to-amber-600 text-white font-extrabold text-lg shadow-xl shadow-red-900/25 transform transition hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer pulse-glow">
+                        <span>🎡 ĐẾN VÒNG QUAY MAY MẮN</span>
+                    </button>
+                `;
+            } else {
+                badgeIcon.classList.add('bg-amber-100', 'border-amber-300', 'text-amber-700');
+                badgeIcon.textContent = '📚';
+
+                heading.className = "text-2xl sm:text-3xl font-extrabold text-stone-800 mb-2";
+                heading.textContent = "Rất Tiếc! Bạn Chưa Đạt Mốc 6 Câu Đúng";
+
+                subheading.textContent = `Theo thể lệ, bạn cần đoán trúng ít nhất ${REQUIRED_CORRECT_ANSWERS}/${total} câu hỏi để mở khóa Vòng quay may mắn. Hãy thử sức lại nhé!`;
+
+                ruleStatus.className = "text-xs sm:text-sm font-bold mt-2 px-4 py-1.5 rounded-xl inline-block bg-red-100 text-red-800 border border-red-200";
+                ruleStatus.textContent = `❌ Cần đúng tối thiểu ${REQUIRED_CORRECT_ANSWERS}/${total} câu (Bạn thiếu ${REQUIRED_CORRECT_ANSWERS - score} câu)`;
+
+                actionsContainer.innerHTML = `
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-base sm:text-lg shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🔄 Thử Sức Lại Với Bộ Câu Hỏi Mới</span>
+                    </button>
+                    <button onclick="resetGame()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-base transition cursor-pointer">
+                        Xem Lại Thể Lệ
+                    </button>
+                `;
+            }
+        }
+
+        /**
+         * 6. LOGIC VÒNG QUAY MAY MẮN (CANVAS 10 Ô ƯU ĐÃI)
+         */
+        function openLuckyWheel() {
+            playSound('click');
+            showScreen('screen-wheel');
+            renderPrizeLegend();
+            // Chờ DOM hiển thị rõ kích thước container rồi vẽ Canvas sắc nét
+            setTimeout(() => {
+                setupWheelCanvas();
+            }, 60);
+        }
+
+        function renderPrizeLegend() {
+            const listEl = document.getElementById('prizeLegendList');
+            if (!listEl) return;
+            listEl.innerHTML = wheelPrizes.map((prize, idx) => `
+                <div class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-amber-200/80 shadow-xs">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-extrabold shrink-0 mt-0.5" style="background-color: ${prize.color}; color: ${prize.textColor};">
+                        ${idx + 1}
+                    </span>
+                    <span class="font-medium leading-snug">${prize.fullLabel}</span>
+                </div>
+            `).join('');
+        }
+
+        function setupWheelCanvas() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const parent = canvas.parentElement;
+            const size = parent.clientWidth || 360;
+            const dpr = window.devicePixelRatio || 1;
+
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            drawWheel(ctx, size);
+        }
+
+        function drawWheel(ctx, size) {
+            const center = size / 2;
+            const radius = center - 4;
+            const numSegments = wheelPrizes.length;
+            const arc = (2 * Math.PI) / numSegments;
+
+            ctx.clearRect(0, 0, size, size);
+
+            for (let i = 0; i < numSegments; i++) {
+                const startAngle = wheelAngle + i * arc;
+                const endAngle = startAngle + arc;
+                const prize = wheelPrizes[i];
+
+                // Vẽ rẻ quạt
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = prize.color;
+                ctx.fill();
+
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "#FDE047";
+                ctx.stroke();
+
+                // Vẽ chữ hướng tâm trên từng ô
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = prize.textColor;
+
+                const fontSize = size < 350 ? 11 : 12.5;
+                ctx.font = `700 ${fontSize}px 'Be Vietnam Pro', sans-serif`;
+
+                // Viết nhãn ngắn gọn gọn gàng trong nan quạt
+                const label = prize.shortLabel;
+                ctx.fillText(label, radius - 16, 4);
+
+                // Số thứ tự nhỏ ở gần tâm
+                ctx.font = `800 ${fontSize - 1}px 'Be Vietnam Pro', sans-serif`;
+                ctx.fillText(`#${i + 1}`, radius * 0.44, 4);
+
+                ctx.restore();
+            }
+
+            // Vẽ các đinh tán vàng dọc viền ngoài
+            for (let i = 0; i < numSegments; i++) {
+                const pinAngle = wheelAngle + i * arc;
+                const pinX = center + Math.cos(pinAngle) * (radius - 7);
+                const pinY = center + Math.sin(pinAngle) * (radius - 7);
+
+                ctx.beginPath();
+                ctx.arc(pinX, pinY, 3.5, 0, 2 * Math.PI);
+                ctx.fillStyle = "#FEF08A";
+                ctx.fill();
+            }
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const spinBtn = document.getElementById('spinBtn');
+            const spinBtnBottom = document.getElementById('spinBtnBottom');
+            spinBtn.disabled = true;
+            spinBtnBottom.disabled = true;
+            spinBtn.classList.remove('pulse-glow');
+            spinBtnBottom.classList.add('opacity-60', 'cursor-not-allowed');
+
+            const numSegments = wheelPrizes.length;
+            const arc = (2 * Math.PI) / numSegments;
+
+            // Chọn ngẫu nhiên 1 ô trúng thưởng
+            const winningIndex = Math.floor(Math.random() * numSegments);
+
+            // Kim chỉ nằm ở hướng 12 giờ (-Math.PI / 2)
+            // Tính góc sao cho tâm của ô winningIndex dừng đúng tại -Math.PI / 2
+            const targetSegmentCenter = winningIndex * arc + arc / 2;
+            const randomOffset = (Math.random() - 0.5) * (arc * 0.55); // lệch tự nhiên trong ô
+            const extraSpins = (6 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
+
+            const currentNormalized = ((wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            let desiredFinalMod = (-Math.PI / 2 - targetSegmentCenter + randomOffset) % (2 * Math.PI);
+            if (desiredFinalMod < 0) desiredFinalMod += 2 * Math.PI;
+
+            let deltaAngle = desiredFinalMod - currentNormalized;
+            if (deltaAngle <= 0) deltaAngle += 2 * Math.PI;
+
+            const startAngle = wheelAngle;
+            const totalRotation = extraSpins + deltaAngle;
+            const duration = 5000; // 5 giây
+            const startTime = performance.now();
+            let lastTickSegment = -1;
+
+            const canvas = document.getElementById('wheelCanvas');
+            const parent = canvas.parentElement;
+            const size = parent.clientWidth || 360;
+            const ctx = canvas.getContext('2d');
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Hàm giảm tốc mượt mà (Ease-out Quart)
+                const easeOut = 1 - Math.pow(1 - progress, 4);
+                wheelAngle = startAngle + totalRotation * easeOut;
+
+                drawWheel(ctx, size);
+
+                // Hiệu ứng tiếng tạch khi kim đi qua từng ô
+                const currentSegment = Math.floor((((wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / arc);
+                if (currentSegment !== lastTickSegment) {
+                    lastTickSegment = currentSegment;
+                    playSound('tick');
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    spinBtnBottom.disabled = false;
+                    spinBtnBottom.classList.remove('opacity-60', 'cursor-not-allowed');
+
+                    const wonPrize = wheelPrizes[winningIndex];
+                    currentWinningPrize = wonPrize.fullLabel;
+                    showPrizeModal(wonPrize.fullLabel);
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
+        function showPrizeModal(prizeText) {
+            playSound('win');
+            triggerConfetti();
+
+            document.getElementById('prizeResultText').textContent = prizeText;
+            const copyBtn = document.getElementById('copyPrizeBtn');
+            copyBtn.innerHTML = '<span>📋 Sao chép nội dung ưu đãi</span>';
+
+            const modal = document.getElementById('prizeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function copyWinningPrize() {
+            if (!currentWinningPrize) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = `Ưu đãi trúng thưởng Tinh Hoa Việt Nam: ${currentWinningPrize}`;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const copyBtn = document.getElementById('copyPrizeBtn');
+                copyBtn.innerHTML = '<span>✅ Đã sao chép thành công!</span>';
+            } catch (err) {
+                console.warn('Copy failed:', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function resetGame() {
+            playSound('click');
+            const modal = document.getElementById('prizeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showScreen('screen-rules');
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#DC2626', '#F59E0B', '#10B981', '#FDE047']
+                });
+            }
+        }
+
+        // Tự động vẽ lại vòng quay khi thay đổi kích thước màn hình
+        window.addEventListener('resize', () => {
+            const wheelScreen = document.getElementById('screen-wheel');
+            if (wheelScreen && !wheelScreen.classList.contains('hidden')) {
+                setupWheelCanvas();
+            }
+        });
+    </script>
+</body>
+</html>
